@@ -78,7 +78,7 @@
     justify-content: center;
     padding: 18px;
     z-index: 100;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.26s ease;
   }
   .backdrop.hidden { opacity: 0; pointer-events: none; }
 
@@ -93,9 +93,14 @@
     border: 1px solid rgba(15, 23, 42, 0.08);
     display: flex;
     flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+  .backdrop.hidden.to-dock .modal {
+    transform: translate(34vw, 34vh) scale(0.16);
+    opacity: 0;
   }
 
-  /* Hero Urgency Header (Compact 16:9 vertical rhythm) */
+  /* Hero Urgency Header (Keeps brand red — no obituary gray/black!) */
   .m-header {
     background: linear-gradient(135deg, #b91c1c 0%, #831515 100%);
     color: #ffffff;
@@ -106,10 +111,6 @@
     gap: 24px;
     position: relative;
     flex-shrink: 0;
-    transition: background 0.45s ease;
-  }
-  .m-header.muted {
-    background: linear-gradient(135deg, #272c35 0%, #191d24 100%);
   }
 
   .h-left { flex: 1; padding-right: 8px; }
@@ -235,15 +236,15 @@
     border: 1px solid #e5e7eb;
     border-radius: 10px;
     overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.35s;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease;
   }
-  .card.shutting {
-    border-color: #dc2626;
-    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  .card.locking {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
   }
-  .card.zeroed {
-    background: #f4f5f7;
-    border-color: #dde1e7;
+  .card.locked {
+    background: #fffdfd;
+    border-color: #fecaca;
   }
 
   .card-main {
@@ -253,19 +254,18 @@
     align-items: flex-start;
     gap: 12px;
   }
-  .cm-left { flex: 1; }
+  .cm-left { flex: 1; min-width: 0; }
   .cm-title {
     font-size: 14.5px;
     font-weight: 700;
     color: #111827;
     margin-bottom: 8px;
-    transition: color 0.35s;
+    transition: color 0.25s;
   }
-  .card.zeroed .cm-title { color: #6b7280; }
 
   .cm-kpi {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
@@ -276,25 +276,60 @@
     font-variant-numeric: tabular-nums;
     line-height: 1.05;
     letter-spacing: -0.02em;
-    transition: color 0.3s;
+    transition: color 0.25s, opacity 0.25s;
   }
-  .card.shutting .cm-num { color: #dc2626; }
-  .card.zeroed .cm-num { color: #991b1b; opacity: 0.72; }
+  .card.locked .cm-num { color: #374151; opacity: 0.78; }
   .cm-unit { font-size: 13px; color: #6b7280; font-weight: 500; }
 
+  .lock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(3px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card.locked .lock-pill {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @keyframes lockSnap {
+    0% { transform: scale(0.82); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
   .cm-icon {
     width: 40px;
     height: 40px;
     border-radius: 9px;
     background: #fef2f2;
+    border: 1px solid transparent;
     color: #b91c1c;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: all 0.35s;
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
   }
-  .card.zeroed .cm-icon { background: #e5e7eb; color: #6b7280; }
+  .card.locked .cm-icon {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+    animation: lockSnap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cm-icon .ico-lock { display: none; }
+  .card.locked .cm-icon .ico-orig { display: none; }
+  .card.locked .cm-icon .ico-lock { display: block; }
 
   /* Card Collapse Trigger Row (Clean ▸ headline row) */
   .collapse-trigger {
@@ -309,10 +344,10 @@
     gap: 8px;
     cursor: pointer;
     text-align: left;
-    transition: background 0.15s;
+    transition: background 0.15s, border-color 0.25s;
   }
   .collapse-trigger:hover { background: #f2f4f7; }
-  .card.zeroed .collapse-trigger { background: #eef0f3; }
+  .card.locked .collapse-trigger { background: #fff8f8; border-top-color: #fee2e2; }
 
   .ct-left {
     display: flex;
@@ -323,7 +358,6 @@
     color: #374151;
     line-height: 1.42;
   }
-  .card.zeroed .ct-left { color: #6b7280; }
   .tri {
     width: 12px;
     height: 12px;
@@ -340,7 +374,6 @@
     color: #9ca3af;
     white-space: nowrap;
   }
-  .card.zeroed .ct-badge { color: #991b1b; }
 
   /* Smooth 60fps Expandable Detail Content (CSS Grid 0fr -> 1fr + opacity + translateY) */
   .collapse-panel {
@@ -388,8 +421,6 @@
   }
   .cb-list li:last-child { border-bottom: none; padding-bottom: 0; }
   .cb-list b { color: #b91c1c; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .card.zeroed .cb-list b { text-decoration: line-through; color: #9ca3af; }
-  .cb-note { font-size: 11.5px; color: #6b7280; line-height: 1.45; }
 
   /* Footer (In-place single-screen swap on Close) */
   .m-footer {
@@ -469,7 +500,7 @@
 <body>
 
 <div class="dev-bar">
-  <div>My Alibaba 续签弹窗原型（分块倒计时 / 逾期计秒 + 卡片折叠展开 + 点 × 依次归零一屏确认）</div>
+  <div>My Alibaba 续签弹窗原型（分块倒计时 / 逾期计秒 + 卡片折叠展开 + 点 × 图标扣锁与精准状态签挽留）</div>
   <div class="dev-controls">
     <div class="dev-grp">
       <button class="dev-btn active" id="mCompact" onclick="setTitleMode('compact')">紧凑损失标题</button>
@@ -582,10 +613,12 @@
               <div class="cm-kpi">
                 <span class="cm-num" id="n1">248</span>
                 <span class="cm-unit" id="u1"></span>
+                <span class="lock-pill" id="lp1"></span>
               </div>
             </div>
             <div class="cm-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <svg class="ico-orig" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <svg class="ico-lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             </div>
           </div>
           <button class="collapse-trigger" onclick="toggleCard(1)">
@@ -606,10 +639,12 @@
               <div class="cm-kpi">
                 <span class="cm-num" id="n2">86</span>
                 <span class="cm-unit" id="u2"></span>
+                <span class="lock-pill" id="lp2"></span>
               </div>
             </div>
             <div class="cm-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <svg class="ico-orig" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <svg class="ico-lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             </div>
           </div>
           <button class="collapse-trigger" onclick="toggleCard(2)">
@@ -630,10 +665,12 @@
               <div class="cm-kpi">
                 <span class="cm-num" id="n3">24</span>
                 <span class="cm-unit" id="u3"></span>
+                <span class="lock-pill" id="lp3"></span>
               </div>
             </div>
             <div class="cm-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <svg class="ico-orig" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <svg class="ico-lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             </div>
           </div>
           <button class="collapse-trigger" onclick="toggleCard(3)">
@@ -654,10 +691,12 @@
               <div class="cm-kpi">
                 <span class="cm-num" id="n4">4</span>
                 <span class="cm-unit" id="u4"></span>
+                <span class="lock-pill" id="lp4"></span>
               </div>
             </div>
             <div class="cm-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="ico-orig" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="ico-lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             </div>
           </div>
           <button class="collapse-trigger" onclick="toggleCard(4)">
@@ -714,7 +753,7 @@ const I18N = {
         unit: "active products",
         trigger: "Products delisted; traffic and ranking weight stop",
         triggerCompact: "All active listings are delisted; ranking boost stops and buyers who viewed or saved them are cut off.",
-        badge: "Details", badgeZero: "Delisted",
+        badge: "Details", lockTag: "All Delisted",
         items: [
           ["Active products (ready to order)", "248 (96)"],
           ["Premium / Bestsellers", "32 / 8"],
@@ -730,7 +769,7 @@ const I18N = {
         unit: "monthly inquiries",
         trigger: "Business opportunities are cut off",
         triggerCompact: "Incoming leads stop and keyword quality scores & audience data go dormant—forcing a cold start later.",
-        badge: "Details", badgeZero: "Cut Off",
+        badge: "Details", lockTag: "Leads Cut Off",
         items: [
           ["Estimated monthly inquiries", "~86"],
           ["L2 repeat buyers", "18"],
@@ -746,7 +785,7 @@ const I18N = {
         unit: "orders in 30 days (USD 18,600)",
         trigger: "Trade Assurance order flow change",
         triggerCompact: "No new orders can be drafted; repeat buyers are locked out and lose their trusted checkout path.",
-        badge: "Details", badgeZero: "Locked Out",
+        badge: "Details", lockTag: "New Orders Locked",
         items: [
           ["Last 30d orders / GMV", "24 / USD 18,600"],
           ["Last 180d orders / GMV", "132 / USD 98,600"],
@@ -761,7 +800,7 @@ const I18N = {
         unit: "star rating · 7-year store",
         trigger: "Store rating and seniority at risk",
         triggerCompact: "Star rating clears next cycle; missing the grace period wipes your verified badge to Year 1.",
-        badge: "Details", badgeZero: "Reset",
+        badge: "Details", lockTag: "Unrated · Reset to Yr 1",
         items: [
           ["Current store rating", "4-Star (clears next cycle)"],
           ["Estimated rebuild time", "30–60 days"],
@@ -772,9 +811,10 @@ const I18N = {
     ],
     am: "Account manager: <b>Ayesha Khan</b>",
     btnRenew: "Renew current membership plan.",
-    ccTitle: "Confirm closing without renewing?",
-    ccSub: "The 4 store assets above will stop or reset upon contract expiry.",
-    btnCloseAnyway: "Close anyway",
+    ccTitle: "Leave without renewing?",
+    ccSubPre: "Your store assets above will be locked or reset once your contract expires.",
+    ccSubPost: "Your store assets above remain offline or locked until your membership is renewed.",
+    btnCloseAnyway: "Remind me in 5 days",
     btnKeepRenew: "Keep assets & Renew",
     footnote: "* Based on your store's 30-day historical performance as of Dec 10, 2026 for reference only. Actual status changes, benefit periods, and seniority rules are governed by Alibaba.com's official policies and service agreement.",
     dockTitle: "Your membership expires in 28d 14hrs.",
@@ -803,7 +843,7 @@ const I18N = {
         unit: "个有效商品",
         trigger: "商品资产下架，流量与曝光权重终止",
         triggerCompact: "全部有效商品下架、搜索加权停止，曾浏览或收藏的买家将无法继续访问",
-        badge: "展开明细", badgeZero: "全部下架",
+        badge: "展开明细", lockTag: "全部下架",
         items: [
           ["在线有效品（含可交易品）", "248（96）"],
           ["实力优品 / 爆品", "32 / 8"],
@@ -819,7 +859,7 @@ const I18N = {
         unit: "条月均商机",
         trigger: "商机承接中断，广告积累模型休眠",
         triggerCompact: "买家新询盘全部中断，广告关键词质量分与人群模型休眠、重启需重新冷启动",
-        badge: "展开明细", badgeZero: "已中断",
+        badge: "展开明细", lockTag: "商机中断",
         items: [
           ["月均潜在商机数", "约 86 条"],
           ["L2 复购专业买家", "18 条"],
@@ -835,7 +875,7 @@ const I18N = {
         unit: "笔近 30 天订单（USD 18,600）",
         trigger: "交易与信保履约通道受阻",
         triggerCompact: "无法起草新信保订单，复购老客被锁定拦截、失去原有信保结账续单通道",
-        badge: "展开明细", badgeZero: "已锁定",
+        badge: "展开明细", lockTag: "新单锁定",
         items: [
           ["近 30 天订单 / 实收", "24 单 / USD 18,600"],
           ["近 180 天订单 / 实收", "132 单 / USD 98,600"],
@@ -850,7 +890,7 @@ const I18N = {
         unit: "星等级 · 7 年老店",
         trigger: "店铺星等级与在站年限资产受损",
         triggerCompact: "星等级次月清零并影响大促提报；超出宽限期将导致认证年限标识重置回第 1 年",
-        badge: "展开明细", badgeZero: "面临清零",
+        badge: "展开明细", lockTag: "星级清零 · 重置回第 1 年",
         items: [
           ["当前评定星级", "4 星（次月清零）"],
           ["星级重建周期", "30–60 天"],
@@ -861,9 +901,10 @@ const I18N = {
     ],
     am: "专属客户经理：<b>Ayesha Khan</b>",
     btnRenew: "按当前方案续签",
-    ccTitle: "确定暂不续签并关闭提醒？",
-    ccSub: "合同到期后上述 4 项店铺核心资产将依次停摆或清零。",
-    btnCloseAnyway: "仍要关闭",
+    ccTitle: "暂不续签并离开？",
+    ccSubPre: "合同到期后，上述店铺核心资产将被锁定或重置。",
+    ccSubPost: "完成续签前，上述店铺核心资产将持续处于下架或锁定状态。",
+    btnCloseAnyway: "5 天后再提醒",
     btnKeepRenew: "保留资产并续签",
     footnote: "* 以上数据基于贵店截至 2026-12-10 的近 30 天经营表现统计，仅供参考；具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
     dockTitle: "您的会员将在 28 天 14 小时后到期。",
@@ -908,8 +949,9 @@ function render() {
     document.getElementById('t' + i).textContent = isCompact ? (isPre ? c.titlePre : c.titlePost) : c.title;
     document.getElementById('u' + i).textContent = c.unit;
     document.getElementById('ct' + i).textContent = isCompact ? c.triggerCompact : c.trigger;
-    document.getElementById('cb' + i).textContent = confirmState ? c.badgeZero : (isOpen ? t.badgeOpen : c.badge);
-    document.getElementById('n' + i).textContent = confirmState ? c.fmt(0) : c.val;
+    document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : c.badge;
+    document.getElementById('n' + i).textContent = c.val;
+    document.getElementById('lp' + i).textContent = c.lockTag;
 
     const listHtml = c.items.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
     document.getElementById('body' + i).innerHTML = `<ul class="cb-list">${listHtml}</ul>`;
@@ -917,7 +959,7 @@ function render() {
 
   document.getElementById('amText').innerHTML = t.am;
   document.getElementById('ccTitle').textContent = t.ccTitle;
-  document.getElementById('ccSub').textContent = t.ccSub;
+  document.getElementById('ccSub').textContent = isPre ? t.ccSubPre : t.ccSubPost;
   document.getElementById('btnCloseAnyway').textContent = t.btnCloseAnyway;
   document.getElementById('btnPrimary').textContent = confirmState ? t.btnKeepRenew : t.btnRenew;
   document.getElementById('footnoteText').textContent = t.footnote;
@@ -931,10 +973,8 @@ function render() {
 function toggleCard(i) {
   const card = document.getElementById('card' + i);
   const isOpen = card.classList.toggle('open');
-  if (!confirmState) {
-    const t = I18N[lang];
-    document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : t.cards[i - 1].badge;
-  }
+  const t = I18N[lang];
+  document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : t.cards[i - 1].badge;
 }
 
 function setTitleMode(m) {
@@ -959,18 +999,6 @@ function setStage(s) {
   reopenModal();
 }
 
-function animNumber(el, from, fmt) {
-  const start = performance.now();
-  const dur = 360;
-  function step(now) {
-    const p = Math.min(1, (now - start) / dur);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = fmt(Math.round(from * (1 - eased)));
-    if (p < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-
 function handleCloseClick() {
   if (confirmState) {
     actuallyClose();
@@ -979,7 +1007,6 @@ function handleCloseClick() {
   confirmState = true;
   const t = I18N[lang];
 
-  document.getElementById('mHeader').classList.add('muted');
   document.getElementById('mFooter').classList.add('confirm-mode');
   document.getElementById('amText').style.display = 'none';
   document.getElementById('confirmCopy').style.display = 'block';
@@ -992,19 +1019,19 @@ function handleCloseClick() {
     const i = idx + 1;
     animTimers.push(setTimeout(() => {
       const card = document.getElementById('card' + i);
-      card.classList.add('shutting');
-      animNumber(document.getElementById('n' + i), c.from, c.fmt);
-      document.getElementById('cb' + i).textContent = c.badgeZero;
+      card.classList.add('locking');
       animTimers.push(setTimeout(() => {
-        card.classList.remove('shutting');
-        card.classList.add('zeroed');
-      }, 360));
-    }, idx * 320));
+        card.classList.remove('locking');
+        card.classList.add('locked');
+      }, 150));
+    }, idx * 120));
   });
 }
 
 function actuallyClose() {
-  document.getElementById('backdrop').classList.add('hidden');
+  const bd = document.getElementById('backdrop');
+  if (stage === 'pre') bd.classList.add('to-dock');
+  bd.classList.add('hidden');
 }
 
 function handleRenewClick() {
@@ -1015,15 +1042,15 @@ function reopenModal() {
   animTimers.forEach(clearTimeout);
   animTimers = [];
   confirmState = false;
-  document.getElementById('backdrop').classList.remove('hidden');
-  document.getElementById('mHeader').classList.remove('muted');
+  const bd = document.getElementById('backdrop');
+  bd.classList.remove('hidden', 'to-dock');
   document.getElementById('mFooter').classList.remove('confirm-mode');
   document.getElementById('amText').style.display = 'block';
   document.getElementById('confirmCopy').style.display = 'none';
   document.getElementById('btnCloseAnyway').style.display = 'none';
   document.getElementById('btnPrimary').classList.remove('urgent');
   for (let i = 1; i <= 4; i++) {
-    document.getElementById('card' + i).classList.remove('shutting', 'zeroed', 'open');
+    document.getElementById('card' + i).classList.remove('locking', 'locked', 'open');
   }
   render();
 }
