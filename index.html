@@ -330,7 +330,7 @@
     height: 12px;
     flex-shrink: 0;
     color: #6b7280;
-    transition: transform 0.2s ease;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
   }
   .card.open .tri { transform: rotate(90deg); color: #b91c1c; }
 
@@ -342,17 +342,33 @@
   }
   .card.zeroed .ct-badge { color: #991b1b; }
 
-  /* Expandable Detail Content */
-  .collapse-body {
-    display: none;
-    padding: 12px 18px 14px;
+  /* Smooth 60fps Expandable Detail Content (CSS Grid 0fr -> 1fr + opacity + translateY) */
+  .collapse-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     background: #ffffff;
+  }
+  .card.open .collapse-panel {
+    grid-template-rows: 1fr;
+  }
+  .collapse-inner {
+    overflow: hidden;
+  }
+  .collapse-body {
+    padding: 12px 18px 14px;
     border-top: 1px dashed #e5e7eb;
     font-size: 12px;
     color: #4b5563;
     line-height: 1.55;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.24s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .card.open .collapse-body { display: block; }
+  .card.open .collapse-body {
+    opacity: 1;
+    transform: translateY(0);
+  }
   .cb-list {
     list-style: none;
     display: flex;
@@ -572,7 +588,7 @@
             </span>
             <span class="ct-badge" id="cb1"></span>
           </button>
-          <div class="collapse-body" id="body1"></div>
+          <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body1"></div></div></div>
         </div>
 
         <!-- Card 2 -->
@@ -596,7 +612,7 @@
             </span>
             <span class="ct-badge" id="cb2"></span>
           </button>
-          <div class="collapse-body" id="body2"></div>
+          <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body2"></div></div></div>
         </div>
 
         <!-- Card 3 -->
@@ -620,7 +636,7 @@
             </span>
             <span class="ct-badge" id="cb3"></span>
           </button>
-          <div class="collapse-body" id="body3"></div>
+          <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body3"></div></div></div>
         </div>
 
         <!-- Card 4 -->
@@ -644,7 +660,7 @@
             </span>
             <span class="ct-badge" id="cb4"></span>
           </button>
-          <div class="collapse-body" id="body4"></div>
+          <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body4"></div></div></div>
         </div>
       </div>
     </div>
