@@ -373,7 +373,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 0;
   }
   .cb-list li {
     display: flex;
@@ -703,6 +703,7 @@ const I18N = {
     tpLabelPost: "OVERDUE DURATION",
     tpDate: "Jan 7, 2027",
     cd: ["DAYS", "HRS", "MIN", "SEC"],
+    badgeOpen: "Hide",
     cards: [
       {
         title: "Products & Traffic",
@@ -711,15 +712,14 @@ const I18N = {
         val: "248", from: 248, fmt: v => String(v),
         unit: "active products",
         trigger: "Products delisted; traffic and ranking weight stop",
-        triggerCompact: "Search ranking weight & buyer access reset to zero",
+        triggerCompact: "Saved buyers lose access; rebuilds from a cold start",
         badge: "Details", badgeZero: "Delisted",
         items: [
           ["Active products (ready to order)", "248 (96)"],
           ["Premium / Bestsellers", "32 / 8"],
           ["5.0 PIS high-scoring listings", "64"],
           ["Visited listings (last 30d)", "182"]
-        ],
-        note: "Impressions fall to zero and saved listings become unavailable; store must rebuild from a cold start."
+        ]
       },
       {
         title: "Buyer Inquiries & Ads",
@@ -728,15 +728,14 @@ const I18N = {
         val: "86", from: 86, fmt: v => String(v),
         unit: "monthly buyer inquiries",
         trigger: "Business opportunities are cut off",
-        triggerCompact: "L2/L3 buyer reach & KWA audience models pause",
+        triggerCompact: "KWA scores & audience models pause; cold-start reset",
         badge: "Details", badgeZero: "Cut Off",
         items: [
           ["Monthly buyer inquiries", "~86"],
           ["L2 Professional Buyers", "18"],
           ["L3 Core Buyers", "7"],
           ["30-day KWA ad spend", "USD 1,240"]
-        ],
-        note: "Keyword quality scores and audience models go dormant; reactivating requires a fresh cold start."
+        ]
       },
       {
         title: "Trade Assurance Orders",
@@ -745,14 +744,13 @@ const I18N = {
         val: "24", from: 24, fmt: v => String(v),
         unit: "orders in 30 days (USD 18,600)",
         trigger: "Trade Assurance order flow change",
-        triggerCompact: "Repeat-buyer checkout & trading record interrupted",
+        triggerCompact: "Repeat buyers lose their Trade Assurance reorder path",
         badge: "Details", badgeZero: "Paused",
         items: [
           ["Last 30d orders / GMV", "24 / USD 18,600"],
           ["Last 180d orders / GMV", "132 / USD 98,600"],
           ["90-day repeat order rate", "32.0%"]
-        ],
-        note: "No new orders can be drafted and repeat buyers lose their direct checkout path under Trade Assurance."
+        ]
       },
       {
         title: "Star Rating & Seniority",
@@ -761,15 +759,14 @@ const I18N = {
         val: "4", from: 4, fmt: v => String(v),
         unit: "star rating · 7-year store",
         trigger: "Store rating and seniority at risk",
-        triggerCompact: "S-tier campaign eligibility & verified years badge affected",
+        triggerCompact: "Post-grace renewal resets years badge & S-tier access",
         badge: "Details", badgeZero: "Reset",
         items: [
           ["Current store rating", "4-Star (clears next cycle)"],
           ["Estimated rebuild time", "30–60 days"],
           ["S-tier campaigns", "Super Sept / March Expo"],
           ["Store seniority badge", "7 years (at risk post-grace)"]
-        ],
-        note: "Renewing outside the protection window may reset the verified years badge displayed to buyers."
+        ]
       }
     ],
     am: "Account manager: <b>Ayesha Khan</b>",
@@ -785,16 +782,17 @@ const I18N = {
     dockCta: "Renew current membership plan."
   },
   zh: {
-    kickerPre: "合同到期后店铺状态变更告知",
-    titlePre: "您的阿里国际站会员合同将于 2027-01-07 到期（剩余 28 天）",
-    subPre: "尊敬的 Indus Exports 团队，您的阿里国际站会员合同将于 2027-01-07 到期。以下影响基于贵店截至 2026-12-10 的近 30 天真实经营数据。",
+    kickerPre: "会员合同到期提醒",
+    titlePre: "您的阿里国际站会员将于 2027-01-07 到期",
+    subPre: "尊敬的 Indus Exports 团队，合同到期后以下店铺核心资产将受影响（截至 2026-12-10 近 30 天数据）。",
     kickerPost: "会员合同已到期",
-    titlePost: "您的阿里国际站会员合同已于 2027-01-07 到期，请尽快续签保护店铺",
-    subPost: "尊敬的 Indus Exports 团队，店铺当前已下架。以下影响基于合同到期前一日（2027-01-06）固化经营数据。",
+    titlePost: "您的阿里国际站会员已于 2027-01-07 到期，请尽快续签保护店铺",
+    subPost: "尊敬的 Indus Exports 团队，店铺当前已下架。请尽快续签以恢复以下经营资产（到期前一日 2027-01-06 快照）。",
     tpLabelPre: "距离合同到期仅剩",
     tpLabelPost: "合同已逾期时长",
     tpDate: "2027-01-07",
     cd: ["天", "时", "分", "秒"],
+    badgeOpen: "收起",
     cards: [
       {
         title: "商品与流量资产",
@@ -803,15 +801,14 @@ const I18N = {
         val: "248", from: 248, fmt: v => String(v),
         unit: "个在线有效商品",
         trigger: "商品资产下架，流量与曝光权重终止",
-        triggerCompact: "搜索加权与买家访问归零，需重新冷启动",
+        triggerCompact: "曝光归零，已收藏/加购买家无法浏览，需重新冷启动",
         badge: "展开明细", badgeZero: "全部下架",
         items: [
           ["在线有效品（含可交易品）", "248（96）"],
           ["实力优品 / 爆品", "32 / 8"],
           ["5.0 分高质量商品", "64"],
           ["近 30 天动销商品", "182"]
-        ],
-        note: "商品全部下架、曝光归零，已收藏/加购的买家无法继续浏览，需重新冷启动。"
+        ]
       },
       {
         title: "商机与广告承接",
@@ -820,15 +817,14 @@ const I18N = {
         val: "86", from: 86, fmt: v => String(v),
         unit: "条月均买家商机",
         trigger: "商机承接中断，广告积累模型休眠",
-        triggerCompact: "L2/L3 买家触达中断，广告人群模型停止生效",
+        triggerCompact: "买家无法建联，KWA 质量分与人群模型休眠需冷启动",
         badge: "展开明细", badgeZero: "已中断",
         items: [
           ["月均潜在商机数", "约 86 条"],
           ["L2 专业买家商机", "18 条"],
           ["L3 核心买家商机", "7 条"],
           ["近 30 天 KWA 消耗", "USD 1,240"]
-        ],
-        note: "到期后无法与买家沟通，KWA 质量分与人群模型停止生效，重启需重新冷启动。"
+        ]
       },
       {
         title: "信保线上交易",
@@ -837,14 +833,13 @@ const I18N = {
         val: "24", from: 24, fmt: v => String(v),
         unit: "笔近 30 天订单（USD 18,600）",
         trigger: "交易与信保履约通道受阻",
-        triggerCompact: "老客原路径续单中断，历史交易信用无法延续",
+        triggerCompact: "老客失去通过信用保障原路径续单与支付的渠道",
         badge: "展开明细", badgeZero: "已暂停",
         items: [
           ["近 30 天订单 / 实收", "24 单 / USD 18,600"],
           ["近 180 天订单 / 实收", "132 单 / USD 98,600"],
           ["近 90 天老客复购率", "32.0%"]
-        ],
-        note: "无法起草新信保订单，老客失去通过国际站信用保障原路径续单与支付的渠道。"
+        ]
       },
       {
         title: "店铺星级与年限",
@@ -853,15 +848,14 @@ const I18N = {
         val: "4", from: 4, fmt: v => String(v),
         unit: "星等级 · 7 年老店",
         trigger: "店铺星等级与在站年限资产受损",
-        triggerCompact: "S 级大促提报资格与老店年限标识受影响",
+        triggerCompact: "超续签宽限期将重置前台年限标识，并影响大促提报",
         badge: "展开明细", badgeZero: "面临清零",
         items: [
           ["当前评定星级", "4 星（次月清零）"],
           ["星级重建周期", "30–60 天交易数据"],
           ["S 级大促资格", "九月采购节 / 三月新贸节"],
           ["在站年限标识", "7 年（超宽限期面临重置）"]
-        ],
-        note: "超出续签保护宽限期将影响店铺前台展示的在站年限标识及 S 级大促提报资格。"
+        ]
       }
     ],
     am: "专属客户经理：<b>Ayesha Khan</b>",
@@ -909,14 +903,15 @@ function render() {
   t.cards.forEach((c, idx) => {
     const i = idx + 1;
     const isCompact = titleMode === 'compact';
+    const isOpen = document.getElementById('card' + i).classList.contains('open');
     document.getElementById('t' + i).textContent = isCompact ? (isPre ? c.titlePre : c.titlePost) : c.title;
     document.getElementById('u' + i).textContent = c.unit;
     document.getElementById('ct' + i).textContent = isCompact ? c.triggerCompact : c.trigger;
-    document.getElementById('cb' + i).textContent = confirmState ? c.badgeZero : c.badge;
+    document.getElementById('cb' + i).textContent = confirmState ? c.badgeZero : (isOpen ? t.badgeOpen : c.badge);
     document.getElementById('n' + i).textContent = confirmState ? c.fmt(0) : c.val;
 
     const listHtml = c.items.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
-    document.getElementById('body' + i).innerHTML = `<ul class="cb-list">${listHtml}</ul><div class="cb-note">${c.note}</div>`;
+    document.getElementById('body' + i).innerHTML = `<ul class="cb-list">${listHtml}</ul>`;
   });
 
   document.getElementById('amText').innerHTML = t.am;
@@ -933,7 +928,12 @@ function render() {
 }
 
 function toggleCard(i) {
-  document.getElementById('card' + i).classList.toggle('open');
+  const card = document.getElementById('card' + i);
+  const isOpen = card.classList.toggle('open');
+  if (!confirmState) {
+    const t = I18N[lang];
+    document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : t.cards[i - 1].badge;
+  }
 }
 
 function setTitleMode(m) {
