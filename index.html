@@ -82,11 +82,10 @@
   }
   .backdrop.hidden { opacity: 0; pointer-events: none; }
 
-  /* Production B2B Renewal Modal */
+  /* Production B2B Renewal Modal — 16:9 Widescreen Proportion */
   .modal {
-    width: 100%;
-    max-width: 860px;
-    max-height: calc(100vh - 72px);
+    width: min(1060px, 90vw);
+    max-height: calc(100vh - 64px);
     background: #ffffff;
     border-radius: 12px;
     overflow: hidden;
@@ -96,15 +95,15 @@
     flex-direction: column;
   }
 
-  /* Hero Urgency Header (Clean spacing so X never touches timer box) */
+  /* Hero Urgency Header (Compact 16:9 vertical rhythm) */
   .m-header {
     background: linear-gradient(135deg, #b91c1c 0%, #831515 100%);
     color: #ffffff;
-    padding: 20px 26px 22px;
+    padding: 16px 24px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
     position: relative;
     flex-shrink: 0;
     transition: background 0.45s ease;
@@ -220,14 +219,14 @@
   /* Body: Clean 2x2 Expandable Cards (Restored designer's original clean structure) */
   .m-body {
     background: #f6f7f9;
-    padding: 20px 26px;
+    padding: 16px 24px;
     overflow-y: auto;
     flex: 1;
   }
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 14px 16px;
     align-items: start;
   }
 
@@ -248,7 +247,7 @@
   }
 
   .card-main {
-    padding: 16px 18px 14px;
+    padding: 13px 18px 11px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -356,11 +355,11 @@
     overflow: hidden;
   }
   .collapse-body {
-    padding: 12px 18px 14px;
+    padding: 10px 18px 12px;
     border-top: 1px dashed #e5e7eb;
     font-size: 12px;
     color: #4b5563;
-    line-height: 1.55;
+    line-height: 1.5;
     opacity: 0;
     transform: translateY(-6px);
     transition: opacity 0.24s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
@@ -392,7 +391,7 @@
   .m-footer {
     background: #ffffff;
     border-top: 1px solid #e5e7eb;
-    padding: 15px 26px 16px;
+    padding: 12px 24px 13px;
     flex-shrink: 0;
     transition: background-color 0.3s;
   }
