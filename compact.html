@@ -422,17 +422,24 @@
   .cb-list li:last-child { border-bottom: none; padding-bottom: 0; }
   .cb-list b { color: #b91c1c; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  /* Footer (In-place single-screen swap on Close) */
+  /* Card Collapse Block — Designer Exploration Modes: Muted (置灰) vs. Strikethrough (划线) */
+  .fold-muted .collapse-trigger { background: #f3f4f6; border-top-color: #e5e7eb; }
+  .fold-muted .ct-left { color: #9ca3af; }
+  .fold-muted .tri { color: #9ca3af; }
+  .fold-muted .collapse-panel { background: #f9fafb; }
+  .fold-muted .cb-list li { color: #9ca3af; border-bottom-color: #eceef2; }
+  .fold-muted .cb-list b { color: #9ca3af; font-weight: 600; }
+
+  .fold-strike .ct-left span { text-decoration: line-through; text-decoration-color: rgba(185, 28, 28, 0.55); color: #6b7280; }
+  .fold-strike .cb-list li span { color: #6b7280; }
+  .fold-strike .cb-list b { text-decoration: line-through; text-decoration-thickness: 1.5px; color: #991b1b; opacity: 0.78; }
+
+  /* Footer (Clean Single-Screen Only) */
   .m-footer {
     background: #ffffff;
     border-top: 1px solid #e5e7eb;
     padding: 12px 24px 13px;
     flex-shrink: 0;
-    transition: background-color 0.3s;
-  }
-  .m-footer.confirm-mode {
-    background: #fff5f5;
-    border-top-color: #fecaca;
   }
   .foot-row {
     display: flex;
@@ -443,10 +450,6 @@
   }
   .am-text { font-size: 13px; color: #4b5563; }
   .am-text b { color: #111827; font-weight: 600; }
-
-  .confirm-copy { display: none; }
-  .confirm-copy h4 { font-size: 13.5px; font-weight: 700; color: #991b1b; margin-bottom: 2px; }
-  .confirm-copy p { font-size: 12px; color: #7f1d1d; }
 
   .foot-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
   .btn-primary {
@@ -460,15 +463,12 @@
     cursor: pointer;
   }
   .btn-primary:hover { background: #1f2937; }
-  .btn-primary.urgent { background: #b91c1c; }
-  .btn-primary.urgent:hover { background: #991b1b; }
 
   .btn-secondary {
-    display: none;
     background: #ffffff;
-    color: #4b5563;
+    color: #374151;
     border: 1px solid #d1d5db;
-    padding: 9px 15px;
+    padding: 9px 16px;
     border-radius: 6px;
     font-size: 13px;
     font-weight: 500;
@@ -500,11 +500,12 @@
 <body>
 
 <div class="dev-bar">
-  <div>My Alibaba 续签弹窗原型（分块倒计时 / 逾期计秒 + 卡片折叠展开 + 点 × 图标扣锁与精准状态签挽留）</div>
+  <div>My Alibaba 续签弹窗原型（仅单屏 · 点 × 直接收起 · 供设计对比折叠块置灰/划线）</div>
   <div class="dev-controls">
     <div class="dev-grp">
-      <button class="dev-btn active" id="mCompact" onclick="setTitleMode('compact')">紧凑损失标题</button>
-      <button class="dev-btn" id="mNeutral" onclick="setTitleMode('neutral')">原中性标题</button>
+      <button class="dev-btn active" id="fNormal" onclick="setFoldStyle('normal')">折叠块：常规</button>
+      <button class="dev-btn" id="fMuted" onclick="setFoldStyle('muted')">置灰</button>
+      <button class="dev-btn" id="fStrike" onclick="setFoldStyle('strike')">划线</button>
     </div>
     <div class="dev-grp">
       <button class="dev-btn active" id="lEn" onclick="setLang('en')">English</button>
@@ -711,18 +712,13 @@
       </div>
     </div>
 
-    <!-- Single-screen In-Place Footer -->
+    <!-- Clean Single-Screen Footer -->
     <div class="m-footer" id="mFooter">
       <div class="foot-row">
         <div class="am-text" id="amText"></div>
-        <div class="confirm-copy" id="confirmCopy">
-          <h4 id="ccTitle"></h4>
-          <p id="ccSub"></p>
-        </div>
-
         <div class="foot-actions">
-          <button class="btn-secondary" id="btnCloseAnyway" onclick="actuallyClose()"></button>
-          <button class="btn-primary" id="btnPrimary" onclick="handleRenewClick()"></button>
+          <button class="btn-secondary" id="btnMoreReq" onclick="actuallyClose()"></button>
+          <button class="btn-primary" id="btnPrimary" onclick="actuallyClose()"></button>
         </div>
       </div>
       <div class="footnote" id="footnoteText"></div>
@@ -810,12 +806,8 @@ const I18N = {
       }
     ],
     am: "Account manager: <b>Ayesha Khan</b>",
+    btnMoreReq: "I have more requests.",
     btnRenew: "Renew current membership plan.",
-    ccTitle: "Leave without renewing?",
-    ccSubPre: "Your store assets above will be locked or reset once your contract expires.",
-    ccSubPost: "Your store assets above remain offline or locked until your membership is renewed.",
-    btnCloseAnyway: "Remind me in 5 days",
-    btnKeepRenew: "Keep assets & Renew",
     footnote: "* Based on your store's 30-day historical performance as of Dec 10, 2026 for reference only. Actual status changes, benefit periods, and seniority rules are governed by Alibaba.com's official policies and service agreement.",
     dockTitle: "Your membership expires in 28d 14hrs.",
     dockSub: "Please confirm your renewal decision to keep your storefront and buyer inquiries uninterrupted.",
@@ -900,12 +892,8 @@ const I18N = {
       }
     ],
     am: "专属客户经理：<b>Ayesha Khan</b>",
+    btnMoreReq: "我有更多诉求",
     btnRenew: "按当前方案续签",
-    ccTitle: "暂不续签并离开？",
-    ccSubPre: "合同到期后，上述店铺核心资产将被锁定或重置。",
-    ccSubPost: "完成续签前，上述店铺核心资产将持续处于下架或锁定状态。",
-    btnCloseAnyway: "5 天后再提醒",
-    btnKeepRenew: "保留资产并续签",
     footnote: "* 以上数据基于贵店截至 2026-12-10 的近 30 天经营表现统计，仅供参考；具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
     dockTitle: "您的会员将在 28 天 14 小时后到期。",
     dockSub: "请确认您的续签意向，避免店铺商品下架与商机承接中断。",
@@ -914,11 +902,9 @@ const I18N = {
   }
 };
 
-let titleMode = 'compact';
+let foldStyle = 'normal';
 let lang = 'en';
 let stage = 'pre';
-let confirmState = false;
-let animTimers = [];
 let preSec = 28 * 86400 + 14 * 3600 + 30 * 60 + 58;
 let postSec = 5 * 86400 + 8 * 3600 + 14 * 60 + 22;
 
@@ -944,24 +930,20 @@ function render() {
 
   t.cards.forEach((c, idx) => {
     const i = idx + 1;
-    const isCompact = titleMode === 'compact';
     const isOpen = document.getElementById('card' + i).classList.contains('open');
-    document.getElementById('t' + i).textContent = isCompact ? (isPre ? c.titlePre : c.titlePost) : c.title;
+    document.getElementById('t' + i).textContent = isPre ? c.titlePre : c.titlePost;
     document.getElementById('u' + i).textContent = c.unit;
-    document.getElementById('ct' + i).textContent = isCompact ? c.triggerCompact : c.trigger;
+    document.getElementById('ct' + i).textContent = c.triggerCompact;
     document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : c.badge;
     document.getElementById('n' + i).textContent = c.val;
-    document.getElementById('lp' + i).textContent = c.lockTag;
 
     const listHtml = c.items.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
     document.getElementById('body' + i).innerHTML = `<ul class="cb-list">${listHtml}</ul>`;
   });
 
   document.getElementById('amText').innerHTML = t.am;
-  document.getElementById('ccTitle').textContent = t.ccTitle;
-  document.getElementById('ccSub').textContent = isPre ? t.ccSubPre : t.ccSubPost;
-  document.getElementById('btnCloseAnyway').textContent = t.btnCloseAnyway;
-  document.getElementById('btnPrimary').textContent = confirmState ? t.btnKeepRenew : t.btnRenew;
+  document.getElementById('btnMoreReq').textContent = t.btnMoreReq;
+  document.getElementById('btnPrimary').textContent = t.btnRenew;
   document.getElementById('footnoteText').textContent = t.footnote;
 
   document.getElementById('dockTitle').textContent = t.dockTitle;
@@ -977,11 +959,14 @@ function toggleCard(i) {
   document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : t.cards[i - 1].badge;
 }
 
-function setTitleMode(m) {
-  titleMode = m;
-  document.getElementById('mCompact').classList.toggle('active', m === 'compact');
-  document.getElementById('mNeutral').classList.toggle('active', m === 'neutral');
-  render();
+function setFoldStyle(style) {
+  foldStyle = style;
+  document.getElementById('fNormal').classList.toggle('active', style === 'normal');
+  document.getElementById('fMuted').classList.toggle('active', style === 'muted');
+  document.getElementById('fStrike').classList.toggle('active', style === 'strike');
+  const grid = document.querySelector('.grid');
+  grid.classList.toggle('fold-muted', style === 'muted');
+  grid.classList.toggle('fold-strike', style === 'strike');
 }
 
 function setLang(l) {
@@ -1000,32 +985,7 @@ function setStage(s) {
 }
 
 function handleCloseClick() {
-  if (confirmState) {
-    actuallyClose();
-    return;
-  }
-  confirmState = true;
-  const t = I18N[lang];
-
-  document.getElementById('mFooter').classList.add('confirm-mode');
-  document.getElementById('amText').style.display = 'none';
-  document.getElementById('confirmCopy').style.display = 'block';
-  document.getElementById('btnCloseAnyway').style.display = 'inline-block';
-  const btnP = document.getElementById('btnPrimary');
-  btnP.classList.add('urgent');
-  btnP.textContent = t.btnKeepRenew;
-
-  t.cards.forEach((c, idx) => {
-    const i = idx + 1;
-    animTimers.push(setTimeout(() => {
-      const card = document.getElementById('card' + i);
-      card.classList.add('locking');
-      animTimers.push(setTimeout(() => {
-        card.classList.remove('locking');
-        card.classList.add('locked');
-      }, 150));
-    }, idx * 120));
-  });
+  actuallyClose();
 }
 
 function actuallyClose() {
@@ -1034,23 +994,11 @@ function actuallyClose() {
   bd.classList.add('hidden');
 }
 
-function handleRenewClick() {
-  if (confirmState) reopenModal();
-}
-
 function reopenModal() {
-  animTimers.forEach(clearTimeout);
-  animTimers = [];
-  confirmState = false;
   const bd = document.getElementById('backdrop');
   bd.classList.remove('hidden', 'to-dock');
-  document.getElementById('mFooter').classList.remove('confirm-mode');
-  document.getElementById('amText').style.display = 'block';
-  document.getElementById('confirmCopy').style.display = 'none';
-  document.getElementById('btnCloseAnyway').style.display = 'none';
-  document.getElementById('btnPrimary').classList.remove('urgent');
   for (let i = 1; i <= 4; i++) {
-    document.getElementById('card' + i).classList.remove('locking', 'locked', 'open');
+    document.getElementById('card' + i).classList.remove('open');
   }
   render();
 }
