@@ -316,17 +316,18 @@
 
   .ct-left {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     font-size: 12.5px;
     font-weight: 600;
     color: #374151;
-    line-height: 1.35;
+    line-height: 1.42;
   }
   .card.zeroed .ct-left { color: #6b7280; }
   .tri {
     width: 12px;
     height: 12px;
+    margin-top: 3px;
     flex-shrink: 0;
     color: #6b7280;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
@@ -707,65 +708,65 @@ const I18N = {
     cards: [
       {
         title: "Products & Traffic",
-        titlePre: "Products & Traffic to Be Delisted",
-        titlePost: "Products Delisted & Traffic Stopped",
+        titlePre: "Store Visibility & Ranking Reset to Zero",
+        titlePost: "Store Visibility & Ranking Reset to Zero",
         val: "248", from: 248, fmt: v => String(v),
         unit: "active products",
         trigger: "Products delisted; traffic and ranking weight stop",
-        triggerCompact: "Saved buyers lose access; rebuilds from a cold start",
+        triggerCompact: "All active listings are delisted; ranking boost stops and buyers who viewed or saved them are cut off.",
         badge: "Details", badgeZero: "Delisted",
         items: [
           ["Active products (ready to order)", "248 (96)"],
           ["Premium / Bestsellers", "32 / 8"],
-          ["5.0 PIS high-scoring listings", "64"],
-          ["Visited listings (last 30d)", "182"]
+          ["5.0+ high-scoring listings", "64"],
+          ["Traffic-driving listings (last 30d)", "182"]
         ]
       },
       {
         title: "Buyer Inquiries & Ads",
-        titlePre: "Buyer Inquiries & Ads to Be Locked",
-        titlePost: "Buyer Inquiries & Ads Locked",
+        titlePre: "Immediate Loss of High-Value Business",
+        titlePost: "Immediate Loss of High-Value Business",
         val: "86", from: 86, fmt: v => String(v),
-        unit: "monthly buyer inquiries",
+        unit: "monthly inquiries",
         trigger: "Business opportunities are cut off",
-        triggerCompact: "KWA scores & audience models pause; cold-start reset",
+        triggerCompact: "Incoming leads stop and keyword quality scores & audience data go dormant—forcing a cold start later.",
         badge: "Details", badgeZero: "Cut Off",
         items: [
-          ["Monthly buyer inquiries", "~86"],
-          ["L2 Professional Buyers", "18"],
-          ["L3 Core Buyers", "7"],
+          ["Estimated monthly inquiries", "~86"],
+          ["L2 repeat buyers", "18"],
+          ["L3 core importers", "7"],
           ["30-day KWA ad spend", "USD 1,240"]
         ]
       },
       {
         title: "Trade Assurance Orders",
-        titlePre: "New Trade Assurance Orders Blocked",
-        titlePost: "New Trade Assurance Orders Disabled",
+        titlePre: "Trade Assurance Order Cut Off",
+        titlePost: "Trade Assurance Order Cut Off",
         val: "24", from: 24, fmt: v => String(v),
         unit: "orders in 30 days (USD 18,600)",
         trigger: "Trade Assurance order flow change",
-        triggerCompact: "Repeat buyers lose their Trade Assurance reorder path",
-        badge: "Details", badgeZero: "Paused",
+        triggerCompact: "No new orders can be drafted; repeat buyers are locked out and lose their trusted checkout path.",
+        badge: "Details", badgeZero: "Locked Out",
         items: [
           ["Last 30d orders / GMV", "24 / USD 18,600"],
           ["Last 180d orders / GMV", "132 / USD 98,600"],
-          ["90-day repeat order rate", "32.0%"]
+          ["90-day reorder rate", "32.0%"]
         ]
       },
       {
         title: "Star Rating & Seniority",
-        titlePre: "Star Rating Reset & Tenure at Risk",
-        titlePost: "Star Rating Cleared & Tenure at Risk",
+        titlePre: "Store Rating & Seniority at Risk",
+        titlePost: "Store Rating & Seniority at Risk",
         val: "4", from: 4, fmt: v => String(v),
         unit: "star rating · 7-year store",
         trigger: "Store rating and seniority at risk",
-        triggerCompact: "Post-grace renewal resets years badge & S-tier access",
+        triggerCompact: "Star rating clears next cycle; missing the grace period wipes your verified badge to Year 1.",
         badge: "Details", badgeZero: "Reset",
         items: [
           ["Current store rating", "4-Star (clears next cycle)"],
           ["Estimated rebuild time", "30–60 days"],
-          ["S-tier campaigns", "Super Sept / March Expo"],
-          ["Store seniority badge", "7 years (at risk post-grace)"]
+          ["S-tier campaign eligibility", "Super Sept / March Expo"],
+          ["Verified seniority badge", "7 years (wiped to Year 1 post-grace)"]
         ]
       }
     ],
@@ -796,45 +797,45 @@ const I18N = {
     cards: [
       {
         title: "商品与流量资产",
-        titlePre: "商品即将下架 · 流量终止",
-        titlePost: "商品已下架 · 流量已终止",
+        titlePre: "商品下架 · 店铺曝光与搜索权重归零",
+        titlePost: "商品下架 · 店铺曝光与搜索权重归零",
         val: "248", from: 248, fmt: v => String(v),
-        unit: "个在线有效商品",
+        unit: "个有效商品",
         trigger: "商品资产下架，流量与曝光权重终止",
-        triggerCompact: "曝光归零，已收藏/加购买家无法浏览，需重新冷启动",
+        triggerCompact: "全部有效商品下架、搜索加权停止，曾浏览或收藏的买家将无法继续访问",
         badge: "展开明细", badgeZero: "全部下架",
         items: [
           ["在线有效品（含可交易品）", "248（96）"],
           ["实力优品 / 爆品", "32 / 8"],
-          ["5.0 分高质量商品", "64"],
-          ["近 30 天动销商品", "182"]
+          ["5.0 分以上高分商品", "64"],
+          ["近 30 天有访问动销品", "182"]
         ]
       },
       {
         title: "商机与广告承接",
-        titlePre: "商机承接与广告即将锁定",
-        titlePost: "商机承接与广告已锁定",
+        titlePre: "高价值买家商机立即流失",
+        titlePost: "高价值买家商机立即流失",
         val: "86", from: 86, fmt: v => String(v),
-        unit: "条月均买家商机",
+        unit: "条月均商机",
         trigger: "商机承接中断，广告积累模型休眠",
-        triggerCompact: "买家无法建联，KWA 质量分与人群模型休眠需冷启动",
+        triggerCompact: "买家新询盘全部中断，广告关键词质量分与人群模型休眠、重启需重新冷启动",
         badge: "展开明细", badgeZero: "已中断",
         items: [
           ["月均潜在商机数", "约 86 条"],
-          ["L2 专业买家商机", "18 条"],
-          ["L3 核心买家商机", "7 条"],
-          ["近 30 天 KWA 消耗", "USD 1,240"]
+          ["L2 复购专业买家", "18 条"],
+          ["L3 核心大买家", "7 条"],
+          ["近 30 天 KWA 广告消耗", "USD 1,240"]
         ]
       },
       {
         title: "信保线上交易",
-        titlePre: "新信保订单起草即将关闭",
-        titlePost: "新信保订单起草已关闭",
+        titlePre: "信保交易中断 · 续单通道受阻",
+        titlePost: "信保交易中断 · 续单通道受阻",
         val: "24", from: 24, fmt: v => String(v),
         unit: "笔近 30 天订单（USD 18,600）",
         trigger: "交易与信保履约通道受阻",
-        triggerCompact: "老客失去通过信用保障原路径续单与支付的渠道",
-        badge: "展开明细", badgeZero: "已暂停",
+        triggerCompact: "无法起草新信保订单，复购老客被锁定拦截、失去原有信保结账续单通道",
+        badge: "展开明细", badgeZero: "已锁定",
         items: [
           ["近 30 天订单 / 实收", "24 单 / USD 18,600"],
           ["近 180 天订单 / 实收", "132 单 / USD 98,600"],
@@ -843,18 +844,18 @@ const I18N = {
       },
       {
         title: "店铺星级与年限",
-        titlePre: "星级清零与老店年限受损风险",
-        titlePost: "星级面临清零 · 年限受影响",
+        titlePre: "店铺星等级与在站年限受损风险",
+        titlePost: "店铺星等级与在站年限受损风险",
         val: "4", from: 4, fmt: v => String(v),
         unit: "星等级 · 7 年老店",
         trigger: "店铺星等级与在站年限资产受损",
-        triggerCompact: "超续签宽限期将重置前台年限标识，并影响大促提报",
+        triggerCompact: "星等级次月清零并影响大促提报；超出宽限期将导致认证年限标识重置回第 1 年",
         badge: "展开明细", badgeZero: "面临清零",
         items: [
           ["当前评定星级", "4 星（次月清零）"],
-          ["星级重建周期", "30–60 天交易数据"],
-          ["S 级大促资格", "九月采购节 / 三月新贸节"],
-          ["在站年限标识", "7 年（超宽限期面临重置）"]
+          ["星级重建周期", "30–60 天"],
+          ["S 级大促提报资格", "九月采购节 / 三月新贸节"],
+          ["认证在站年限标识", "7 年（超宽限期重置回第 1 年）"]
         ]
       }
     ],
