@@ -255,7 +255,9 @@
     gap: 12px;
   }
   .cm-left { flex: 1; min-width: 0; }
-  .cm-copy { flex: 1; min-width: 0; line-height: 1.5; }
+  .cm-copy { display: contents; }
+  .cm-kpi .cm-title { flex-basis: 100%; line-height: 1.35; }
+  .cm-title::first-letter { text-transform: uppercase; }
   .cm-title {
     font-size: 14.5px;
     font-weight: 700;
@@ -738,8 +740,8 @@ const I18N = {
     cards: [
       {
         title: "Products & Traffic",
-        titlePre: " will be delisted",
-        titlePost: " have been delisted",
+        titlePre: "will be delisted",
+        titlePost: "have been delisted",
         val: "248", from: 248, fmt: v => String(v),
         unit: "active products",
         trigger: "Products delisted; traffic and ranking weight stop",
@@ -754,8 +756,8 @@ const I18N = {
       },
       {
         title: "Buyer Inquiries & Ads",
-        titlePre: " — new leads will stop",
-        titlePost: " — new leads have stopped",
+        titlePre: "new leads will stop",
+        titlePost: "new leads have stopped",
         val: "86", from: 86, fmt: v => String(v),
         unit: "monthly inquiries",
         trigger: "Business opportunities are cut off",
@@ -770,8 +772,8 @@ const I18N = {
       },
       {
         title: "Trade Assurance Orders",
-        titlePre: " — new Trade Assurance orders will be blocked",
-        titlePost: " — new Trade Assurance orders are blocked",
+        titlePre: "new Trade Assurance orders will be blocked",
+        titlePost: "new Trade Assurance orders are blocked",
         val: "24", from: 24, fmt: v => String(v),
         unit: "orders in 30 days",
         trigger: "Trade Assurance order flow change",
@@ -785,8 +787,8 @@ const I18N = {
       },
       {
         title: "Star Rating & Seniority",
-        titlePre: " — both at risk",
-        titlePost: " — rating at risk next month",
+        titlePre: "both at risk",
+        titlePost: "rating at risk next month",
         val: "4", from: 4, fmt: v => String(v),
         unit: "stars · 7 years on Alibaba.com",
         trigger: "Store rating and seniority at risk",
@@ -839,8 +841,8 @@ const I18N = {
       },
       {
         title: "商机与广告承接",
-        titlePre: "，新询盘将中断",
-        titlePost: "，新询盘已中断",
+        titlePre: "新询盘将中断",
+        titlePost: "新询盘已中断",
         val: "86", from: 86, fmt: v => String(v),
         unit: "条月均商机",
         trigger: "商机承接中断，广告积累模型休眠",
@@ -855,8 +857,8 @@ const I18N = {
       },
       {
         title: "信保线上交易",
-        titlePre: "，到期后将无法起草新信保订单",
-        titlePost: "，现已无法起草新信保订单",
+        titlePre: "到期后将无法起草新信保订单",
+        titlePost: "现已无法起草新信保订单",
         val: "24", from: 24, fmt: v => String(v),
         unit: "笔近 30 天订单",
         trigger: "交易与信保履约通道受阻",
