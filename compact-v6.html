@@ -638,7 +638,7 @@
           <div class="card-main">
             <div class="cm-left">
               <div class="cm-kpi">
-                <span class="cm-num" id="n2">86</span>
+                <span class="cm-unit" id="prefix2" hidden></span><span class="cm-num" id="n2">86</span>
                 <span class="cm-copy"><span class="cm-unit" id="u2"></span><span class="cm-title" id="t2"></span></span>
                 <span class="lock-pill" id="lp2"></span>
               </div>
@@ -663,7 +663,7 @@
           <div class="card-main">
             <div class="cm-left">
               <div class="cm-kpi">
-                <span class="cm-num" id="n3">24</span>
+                <span class="cm-unit" id="prefix3" hidden></span><span class="cm-num" id="n3">24</span>
                 <span class="cm-copy"><span class="cm-unit" id="u3"></span><span class="cm-title" id="t3"></span></span>
                 <span class="lock-pill" id="lp3"></span>
               </div>
@@ -729,8 +729,8 @@ const I18N = {
     subPre: "Renew before expiry to keep your products visible and continue receiving orders.",
     titlePost: "US$18,600 in Trade Assurance orders in the 30 days before expiry",
     subPost: "Renew to relist your products. Some search traffic may take time to rebuild.",
-    postUnits: ["products","monthly inquiries before expiry","orders in the 30 days before expiry","stars · 7 years on Alibaba.com"],
-    postTriggers: ["Ranking boosts have stopped. Buyers can no longer open listings they viewed or saved.","Ad keyword scores and audience data are dormant.","Repeat buyers are locked out of their usual checkout path.","Renew by Jan 31 to keep your stars. A lapse of a year or more resets seniority."],
+    postUnits: ["products before expiry","monthly inquiries before expiry","orders in the 30 days before expiry","stars before expiry · 7-year store"],
+    postTriggers: ["All active listings are delisted; ranking boost stops and buyers who viewed or saved them are cut off.","Incoming leads stop and keyword quality scores & audience data go dormant—forcing a cold start later.","No new orders can be drafted; repeat buyers are locked out and lose their trusted checkout path.","Renew by Jan 31 to keep your stars. A lapse of a year or more resets seniority."],
     footPost: "* Store data as of Jan 6, 2027. Benefits and seniority are subject to Alibaba.com policies and your service agreement.",
     tpLabelPre: "TIME LEFT TO RENEW",
     tpLabelPost: "OVERDUE DURATION",
@@ -740,12 +740,12 @@ const I18N = {
     cards: [
       {
         title: "Products & Traffic",
-        titlePre: "will be delisted",
-        titlePost: "have been delisted",
+        titlePre: "Store Visibility & Ranking Reset to Zero",
+        titlePost: "Store Visibility & Ranking Reset to Zero",
         val: "248", from: 248, fmt: v => String(v),
         unit: "active products",
         trigger: "Products delisted; traffic and ranking weight stop",
-        triggerCompact: "Ranking boosts will stop. Buyers will lose access to listings they viewed or saved.",
+        triggerCompact: "All active listings are delisted; ranking boost stops and buyers who viewed or saved them are cut off.",
         badge: "Details", lockTag: "All Delisted",
         items: [
           ["Active products (ready to order)", "248 (96)"],
@@ -756,12 +756,12 @@ const I18N = {
       },
       {
         title: "Buyer Inquiries & Ads",
-        titlePre: "new leads will stop",
-        titlePost: "new leads have stopped",
+        titlePre: "Immediate Loss of High-Value Business",
+        titlePost: "Immediate Loss of High-Value Business",
         val: "86", from: 86, fmt: v => String(v),
         unit: "monthly inquiries",
         trigger: "Business opportunities are cut off",
-        triggerCompact: "Ad keyword scores and audience data will go dormant.",
+        triggerCompact: "Incoming leads stop and keyword quality scores & audience data go dormant—forcing a cold start later.",
         badge: "Details", lockTag: "Leads Cut Off",
         items: [
           ["Estimated monthly inquiries", "~86"],
@@ -772,12 +772,12 @@ const I18N = {
       },
       {
         title: "Trade Assurance Orders",
-        titlePre: "new Trade Assurance orders will be blocked",
-        titlePost: "new Trade Assurance orders are blocked",
+        titlePre: "Trade Assurance Order Cut Off",
+        titlePost: "Trade Assurance Order Cut Off",
         val: "24", from: 24, fmt: v => String(v),
         unit: "orders in 30 days",
         trigger: "Trade Assurance order flow change",
-        triggerCompact: "Repeat buyers will be locked out of their usual checkout path.",
+        triggerCompact: "No new orders can be drafted; repeat buyers are locked out and lose their trusted checkout path.",
         badge: "Details", lockTag: "New Orders Locked",
         items: [
           ["Last 30d orders / order value", "24 / USD 18,600"],
@@ -787,10 +787,10 @@ const I18N = {
       },
       {
         title: "Star Rating & Seniority",
-        titlePre: "both at risk",
-        titlePost: "rating at risk next month",
+        titlePre: "Store Rating & Seniority at Risk",
+        titlePost: "Store Rating & Seniority at Risk",
         val: "4", from: 4, fmt: v => String(v),
-        unit: "stars · 7 years on Alibaba.com",
+        unit: "stars · 7-year store",
         trigger: "Store rating and seniority at risk",
         triggerCompact: "Renew within the expiry month to keep your stars. A lapse of a year or more resets seniority.",
         badge: "Details", lockTag: "Unrated · Reset to Yr 1",
@@ -814,8 +814,8 @@ const I18N = {
     subPre: "到期前续签，保持商品在线，继续承接买家询盘和订单。",
     titlePost: "到期前 30 天，您的信保订单金额达 18,600 美元",
     subPost: "续签后可重新上架商品，部分搜索流量需要重新积累。",
-    postUnits: ["个商品","条到期前月均商机","笔到期前 30 天订单","星等级"],
-    postTriggers: ["搜索加权已停止，曾浏览或收藏商品的买家已无法继续访问。","广告关键词质量分与人群模型已休眠。","复购买家已无法通过原有信保结账通道续单。","1 月 31 日前（含当日）续签可保留星等级，断约满一年将清零在站年限。"],
+    postUnits: ["个到期前在售商品","条商机","笔信保订单","星店铺 · 到期前已在站 7 年"],
+    postTriggers: ["搜索加权停止，曾浏览或收藏的买家将无法继续访问。","买家新询盘全部中断，广告关键词质量分与人群模型休眠，重启时需重新冷启动。","无法起草新信保订单，复购老客被锁定拦截，失去原有信保结账续单通道。","1 月 31 日前（含当日）续签可保留星等级，断约满一年将清零在站年限。"],
     footPost: "* 数据截至 2027-01-06，仅供参考。具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
     tpLabelPre: "距离合同到期仅剩",
     tpLabelPost: "合同已逾期时长",
@@ -825,12 +825,12 @@ const I18N = {
     cards: [
       {
         title: "商品与流量资产",
-        titlePre: "将下架",
-        titlePost: "已下架",
+        titlePre: "将全部下架，店铺曝光与搜索权重归零",
+        titlePost: "已全部下架，店铺曝光与搜索权重归零",
         val: "248", from: 248, fmt: v => String(v),
         unit: "个有效商品",
         trigger: "商品资产下架，流量与曝光权重终止",
-        triggerCompact: "搜索加权将停止，曾浏览或收藏商品的买家将无法继续访问。",
+        triggerCompact: "搜索加权停止，曾浏览或收藏的买家将无法继续访问。",
         badge: "展开明细", lockTag: "全部下架",
         items: [
           ["在线有效品（含可交易品）", "248（96）"],
@@ -841,12 +841,12 @@ const I18N = {
       },
       {
         title: "商机与广告承接",
-        titlePre: "新询盘将中断",
-        titlePost: "新询盘已中断",
+        titlePre: "到期后，高价值买家商机将立即流失",
+        titlePost: "高价值买家商机已流失",
         val: "86", from: 86, fmt: v => String(v),
-        unit: "条月均商机",
+        unit: "条商机",
         trigger: "商机承接中断，广告积累模型休眠",
-        triggerCompact: "广告关键词质量分与人群模型将休眠，重启后需重新积累。",
+        triggerCompact: "买家新询盘全部中断，广告关键词质量分与人群模型休眠，重启时需重新冷启动。",
         badge: "展开明细", lockTag: "商机中断",
         items: [
           ["月均潜在商机数", "约 86 条"],
@@ -857,12 +857,12 @@ const I18N = {
       },
       {
         title: "信保线上交易",
-        titlePre: "到期后将无法起草新信保订单",
-        titlePost: "现已无法起草新信保订单",
+        titlePre: "到期后，信保交易将中断，续单通道受阻",
+        titlePost: "信保交易已中断，续单通道受阻",
         val: "24", from: 24, fmt: v => String(v),
-        unit: "笔近 30 天订单",
+        unit: "笔信保订单",
         trigger: "交易与信保履约通道受阻",
-        triggerCompact: "复购买家将无法通过原有信保结账通道续单。",
+        triggerCompact: "无法起草新信保订单，复购老客被锁定拦截，失去原有信保结账续单通道。",
         badge: "展开明细", lockTag: "新单锁定",
         items: [
           ["近 30 天订单 / 订单金额", "24 单 / USD 18,600"],
@@ -872,10 +872,10 @@ const I18N = {
       },
       {
         title: "店铺星级与年限",
-        titlePre: "面临清零风险",
-        titlePost: "面临次月清零风险，已在站 7 年",
+        titlePre: "店铺星等级与在站年限面临受损风险",
+        titlePost: "店铺星等级与在站年限面临受损风险",
         val: "4", from: 4, fmt: v => String(v),
-        unit: "星等级与 7 年在站年限",
+        unit: "星店铺 · 已在站 7 年",
         trigger: "店铺星等级与在站年限资产受损",
         triggerCompact: "到期当月续签可保留星等级，断约满一年将清零在站年限。",
         badge: "展开明细", lockTag: "星级清零 · 重置回第 1 年",
@@ -923,6 +923,11 @@ function render() {
 
   t.cards.forEach((c, idx) => {
     const i = idx + 1;
+    if (i === 2 || i === 3) {
+      const prefix = document.getElementById('prefix' + i);
+      prefix.hidden = lang !== 'zh';
+      prefix.textContent = lang === 'zh' ? (i === 2 ? (isPre ? '月均' : '到期前月均') : (isPre ? '近 30 天' : '到期前 30 天')) : '';
+    }
     const isOpen = document.getElementById('card' + i).classList.contains('open');
     document.getElementById('t' + i).textContent = isPre ? c.titlePre : c.titlePost;
     document.getElementById('u' + i).textContent = isPre ? c.unit : t.postUnits[idx];
