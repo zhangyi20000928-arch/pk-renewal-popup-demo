@@ -255,11 +255,12 @@
     gap: 12px;
   }
   .cm-left { flex: 1; min-width: 0; }
+  .cm-copy { flex: 1; min-width: 0; line-height: 1.5; }
   .cm-title {
     font-size: 14.5px;
     font-weight: 700;
     color: #111827;
-    margin-bottom: 8px;
+    margin-bottom: 0;
     transition: color 0.25s;
   }
 
@@ -609,10 +610,9 @@
         <div class="card" id="card1">
           <div class="card-main">
             <div class="cm-left">
-              <div class="cm-title" id="t1"></div>
               <div class="cm-kpi">
                 <span class="cm-num" id="n1">248</span>
-                <span class="cm-unit" id="u1"></span>
+                <span class="cm-copy"><span class="cm-unit" id="u1"></span><span class="cm-title" id="t1"></span></span>
                 <span class="lock-pill" id="lp1"></span>
               </div>
             </div>
@@ -635,10 +635,9 @@
         <div class="card" id="card2">
           <div class="card-main">
             <div class="cm-left">
-              <div class="cm-title" id="t2"></div>
               <div class="cm-kpi">
                 <span class="cm-num" id="n2">86</span>
-                <span class="cm-unit" id="u2"></span>
+                <span class="cm-copy"><span class="cm-unit" id="u2"></span><span class="cm-title" id="t2"></span></span>
                 <span class="lock-pill" id="lp2"></span>
               </div>
             </div>
@@ -661,10 +660,9 @@
         <div class="card" id="card3">
           <div class="card-main">
             <div class="cm-left">
-              <div class="cm-title" id="t3"></div>
               <div class="cm-kpi">
                 <span class="cm-num" id="n3">24</span>
-                <span class="cm-unit" id="u3"></span>
+                <span class="cm-copy"><span class="cm-unit" id="u3"></span><span class="cm-title" id="t3"></span></span>
                 <span class="lock-pill" id="lp3"></span>
               </div>
             </div>
@@ -687,10 +685,9 @@
         <div class="card" id="card4">
           <div class="card-main">
             <div class="cm-left">
-              <div class="cm-title" id="t4"></div>
               <div class="cm-kpi">
                 <span class="cm-num" id="n4">4</span>
-                <span class="cm-unit" id="u4"></span>
+                <span class="cm-copy"><span class="cm-unit" id="u4"></span><span class="cm-title" id="t4"></span></span>
                 <span class="lock-pill" id="lp4"></span>
               </div>
             </div>
@@ -730,8 +727,8 @@ const I18N = {
     subPre: "Renew before expiry to keep your products visible and continue receiving orders.",
     titlePost: "US$18,600 in Trade Assurance orders in the 30 days before expiry",
     subPost: "Renew to relist your products. Some search traffic may take time to rebuild.",
-    postUnits: ["products listed before expiry","monthly inquiries before expiry","orders in the 30 days before expiry","stars before expiry · 7-year store"],
-    postTriggers: ["Buyers can no longer open saved product pages.","Ad keyword scores and audience data are dormant.","Returning buyers cannot use their usual checkout option.","Renew by Jan 31 to keep your stars. A lapse of a year or more resets seniority."],
+    postUnits: ["products","monthly inquiries before expiry","orders in the 30 days before expiry","stars · 7 years on Alibaba.com"],
+    postTriggers: ["Ranking boosts have stopped. Buyers can no longer open listings they viewed or saved.","Ad keyword scores and audience data are dormant.","Repeat buyers are locked out of their usual checkout path.","Renew by Jan 31 to keep your stars. A lapse of a year or more resets seniority."],
     footPost: "* Store data as of Jan 6, 2027. Benefits and seniority are subject to Alibaba.com policies and your service agreement.",
     tpLabelPre: "TIME LEFT TO RENEW",
     tpLabelPost: "OVERDUE DURATION",
@@ -741,12 +738,12 @@ const I18N = {
     cards: [
       {
         title: "Products & Traffic",
-        titlePre: "Search visibility will drop",
-        titlePost: "Products are offline",
+        titlePre: " will be delisted",
+        titlePost: " have been delisted",
         val: "248", from: 248, fmt: v => String(v),
         unit: "active products",
         trigger: "Products delisted; traffic and ranking weight stop",
-        triggerCompact: "Buyers will no longer be able to open listings they saved or viewed.",
+        triggerCompact: "Ranking boosts will stop. Buyers will lose access to listings they viewed or saved.",
         badge: "Details", lockTag: "All Delisted",
         items: [
           ["Active products (ready to order)", "248 (96)"],
@@ -757,8 +754,8 @@ const I18N = {
       },
       {
         title: "Buyer Inquiries & Ads",
-        titlePre: "New inquiries will stop",
-        titlePost: "New inquiries have stopped",
+        titlePre: " — new leads will stop",
+        titlePost: " — new leads have stopped",
         val: "86", from: 86, fmt: v => String(v),
         unit: "monthly inquiries",
         trigger: "Business opportunities are cut off",
@@ -773,12 +770,12 @@ const I18N = {
       },
       {
         title: "Trade Assurance Orders",
-        titlePre: "New Trade Assurance orders will be blocked",
-        titlePost: "New Trade Assurance orders are blocked",
+        titlePre: " — new Trade Assurance orders will be blocked",
+        titlePost: " — new Trade Assurance orders are blocked",
         val: "24", from: 24, fmt: v => String(v),
         unit: "orders in 30 days",
         trigger: "Trade Assurance order flow change",
-        triggerCompact: "Returning buyers will lose their usual checkout option.",
+        triggerCompact: "Repeat buyers will be locked out of their usual checkout path.",
         badge: "Details", lockTag: "New Orders Locked",
         items: [
           ["Last 30d orders / order value", "24 / USD 18,600"],
@@ -788,10 +785,10 @@ const I18N = {
       },
       {
         title: "Star Rating & Seniority",
-        titlePre: "Store Rating & Seniority at Risk",
-        titlePost: "Your star rating can still be retained",
+        titlePre: " — both at risk",
+        titlePost: " — rating at risk next month",
         val: "4", from: 4, fmt: v => String(v),
-        unit: "star rating · 7-year store",
+        unit: "stars · 7 years on Alibaba.com",
         trigger: "Store rating and seniority at risk",
         triggerCompact: "Renew within the expiry month to keep your stars. A lapse of a year or more resets seniority.",
         badge: "Details", lockTag: "Unrated · Reset to Yr 1",
@@ -815,8 +812,8 @@ const I18N = {
     subPre: "到期前续签，保持商品在线，继续承接买家询盘和订单。",
     titlePost: "到期前 30 天，您的信保订单金额达 18,600 美元",
     subPost: "续签后可重新上架商品，部分搜索流量需要重新积累。",
-    postUnits: ["个到期前在售商品","条到期前月均商机","笔到期前 30 天订单","星（到期前）· 7 年老店"],
-    postTriggers: ["买家已无法访问此前收藏的商品页。","广告关键词质量分与人群模型已休眠。","复购买家已无法通过原有信保结账通道续单。","1 月 31 日前（含当日）续签可保留星等级，断约满一年将清零在站年限。"],
+    postUnits: ["个商品","条到期前月均商机","笔到期前 30 天订单","星等级"],
+    postTriggers: ["搜索加权已停止，曾浏览或收藏商品的买家已无法继续访问。","广告关键词质量分与人群模型已休眠。","复购买家已无法通过原有信保结账通道续单。","1 月 31 日前（含当日）续签可保留星等级，断约满一年将清零在站年限。"],
     footPost: "* 数据截至 2027-01-06，仅供参考。具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
     tpLabelPre: "距离合同到期仅剩",
     tpLabelPost: "合同已逾期时长",
@@ -826,12 +823,12 @@ const I18N = {
     cards: [
       {
         title: "商品与流量资产",
-        titlePre: "商品曝光与搜索权重将受影响",
-        titlePost: "商品已下架",
+        titlePre: "将下架",
+        titlePost: "已下架",
         val: "248", from: 248, fmt: v => String(v),
         unit: "个有效商品",
         trigger: "商品资产下架，流量与曝光权重终止",
-        triggerCompact: "曾浏览或收藏商品的买家将无法继续访问商品页。",
+        triggerCompact: "搜索加权将停止，曾浏览或收藏商品的买家将无法继续访问。",
         badge: "展开明细", lockTag: "全部下架",
         items: [
           ["在线有效品（含可交易品）", "248（96）"],
@@ -842,8 +839,8 @@ const I18N = {
       },
       {
         title: "商机与广告承接",
-        titlePre: "高价值买家商机将中断",
-        titlePost: "高价值买家商机已中断",
+        titlePre: "，新询盘将中断",
+        titlePost: "，新询盘已中断",
         val: "86", from: 86, fmt: v => String(v),
         unit: "条月均商机",
         trigger: "商机承接中断，广告积累模型休眠",
@@ -858,8 +855,8 @@ const I18N = {
       },
       {
         title: "信保线上交易",
-        titlePre: "信保新单与续单将受阻",
-        titlePost: "信保新单与续单已受阻",
+        titlePre: "，到期后将无法起草新信保订单",
+        titlePost: "，现已无法起草新信保订单",
         val: "24", from: 24, fmt: v => String(v),
         unit: "笔近 30 天订单",
         trigger: "交易与信保履约通道受阻",
@@ -873,10 +870,10 @@ const I18N = {
       },
       {
         title: "店铺星级与年限",
-        titlePre: "店铺星等级与在站年限面临风险",
-        titlePost: "店铺星等级仍可保留",
+        titlePre: "面临清零风险",
+        titlePost: "面临次月清零风险，已在站 7 年",
         val: "4", from: 4, fmt: v => String(v),
-        unit: "星等级 · 7 年老店",
+        unit: "星等级与 7 年在站年限",
         trigger: "店铺星等级与在站年限资产受损",
         triggerCompact: "到期当月续签可保留星等级，断约满一年将清零在站年限。",
         badge: "展开明细", lockTag: "星级清零 · 重置回第 1 年",
