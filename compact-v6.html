@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Alibaba · Membership renewal | PK v6</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1f2329;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle Dev Switcher (outside the real MA UI) */
+  .dev-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 36px;
+    background: #14171f;
+    color: #9ca3af;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    z-index: 200;
+    border-bottom: 1px solid #262c3a;
+  }
+  .dev-controls { display: flex; gap: 8px; align-items: center; }
+  .dev-grp { display: inline-flex; background: #0c0e14; border: 1px solid #2a3140; border-radius: 6px; padding: 2px; }
+  .dev-btn {
+    border: none; background: transparent; color: #9ca3af; font-size: 11.5px; font-weight: 500;
+    padding: 3px 9px; border-radius: 4px; cursor: pointer;
+  }
+  .dev-btn.active { background: #ffffff; color: #111827; font-weight: 600; }
+  .dev-reset {
+    background: #252c3b; color: #e5e7eb; border: 1px solid #374151;
+    font-size: 11.5px; padding: 3px 10px; border-radius: 5px; cursor: pointer;
+  }
+  .dev-reset:hover { background: #333c50; }
+
+  /* Realistic My Alibaba Background Shell */
+  .ma-shell { padding-top: 36px; min-height: 100vh; display: flex; flex-direction: column; }
+  .ma-topbar {
+    height: 52px; background: #0d1628;
+    display: flex; align-items: center; padding: 0 24px; gap: 14px; color: #fff;
+  }
+  .ma-logo { font-size: 17px; font-weight: 800; color: #ff6a00; letter-spacing: -0.02em; }
+  .ma-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.25); }
+  .ma-sub { font-size: 14px; font-weight: 600; color: #e5e7eb; }
+  .ma-workspace { display: flex; flex: 1; background: #f4f5f7; }
+  .ma-sidebar {
+    width: 210px; background: #ffffff; border-right: 1px solid #e5e7eb;
+    padding: 16px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .nav-item {
+    height: 32px; border-radius: 6px; padding: 0 12px;
+    display: flex; align-items: center; font-size: 13px; color: #6b7280;
+  }
+  .nav-item.active { background: #f3f4f6; color: #111827; font-weight: 600; }
+  .ma-main {
+    flex: 1; padding: 20px 24px;
+    display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-content: start;
+  }
+  .skel-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; }
+  .skel-line { height: 12px; background: #edf0f4; border-radius: 4px; margin-bottom: 10px; }
+
+  /* Modal Backdrop */
+  .backdrop {
+    position: fixed;
+    inset: 36px 0 0 0;
+    background: rgba(15, 23, 42, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 100;
+    transition: opacity 0.26s ease;
+  }
+  .backdrop.hidden { opacity: 0; pointer-events: none; }
+
+  /* Production B2B Renewal Modal — 16:9 Widescreen Proportion */
+  .modal {
+    width: min(1060px, 90vw);
+    max-height: calc(100vh - 64px);
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.34);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+  .backdrop.hidden.to-dock .modal {
+    transform: translate(34vw, 34vh) scale(0.16);
+    opacity: 0;
+  }
+
+  /* Hero Urgency Header (Keeps brand red — no obituary gray/black!) */
+  .m-header {
+    background: linear-gradient(135deg, #b91c1c 0%, #831515 100%);
+    color: #ffffff;
+    padding: 16px 24px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .h-left { flex: 1; padding-right: 8px; }
+  .h-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fee2e2;
+    margin-bottom: 8px;
+  }
+  .h-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .h-sub {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.5;
+  }
+
+  /* Right column: X sits cleanly ABOVE timer panel with breathing room */
+  .h-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .x-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -6px;
+    margin-right: -8px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .x-close:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+  /* Unified Segmented Time Panel (Pre-Expiry Countdown & Post-Expiry Overdue — identical clean hierarchy!) */
+  .time-panel {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 10px;
+    padding: 11px 15px 12px;
+    min-width: 284px;
+  }
+  .tp-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82);
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .tp-date { color: #fecaca; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .timer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .t-block {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    padding: 8px 6px 6px;
+    text-align: center;
+  }
+  .t-num {
+    font-size: 24px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    line-height: 1.05;
+  }
+  .t-lbl {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.70);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+  }
+  .t-colon {
+    font-size: 18px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.45);
+    padding-bottom: 12px;
+  }
+
+  /* Body: Clean 2x2 Expandable Cards (Restored designer's original clean structure) */
+  .m-body {
+    background: #f6f7f9;
+    padding: 16px 24px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    align-items: start;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease;
+  }
+  .card.locking {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+  }
+  .card.locked {
+    background: #fffdfd;
+    border-color: #fecaca;
+  }
+
+  .card-main {
+    padding: 13px 18px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .cm-left { flex: 1; min-width: 0; }
+  .cm-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 8px;
+    transition: color 0.25s;
+  }
+
+  .cm-kpi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cm-num {
+    font-size: 30px;
+    font-weight: 800;
+    color: #111827;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    transition: color 0.25s, opacity 0.25s;
+  }
+  .card.locked .cm-num { color: #374151; opacity: 0.78; }
+  .cm-unit { font-size: 13px; color: #6b7280; font-weight: 500; }
+
+  /* Card Collapse Trigger Row (Clean ▸ headline row) */
+  .collapse-trigger {
+    width: 100%;
+    background: #fafbfc;
+    border: none;
+    border-top: 1px solid #eef0f3;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.25s;
+  }
+  .collapse-trigger:hover { background: #f2f4f7; }
+  .card.locked .collapse-trigger { background: #fff8f8; border-top-color: #fee2e2; }
+
+  .ct-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    line-height: 1.42;
+  }
+  .tri {
+    width: 12px;
+    height: 12px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    color: #6b7280;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+  }
+  .card.open .tri { transform: rotate(90deg); color: #b91c1c; }
+
+  .ct-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    white-space: nowrap;
+  }
+
+  /* Smooth 60fps Expandable Detail Content (CSS Grid 0fr -> 1fr + opacity + translateY) */
+  .collapse-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    background: #ffffff;
+  }
+  .card.open .collapse-panel {
+    grid-template-rows: 1fr;
+  }
+  .collapse-inner {
+    overflow: hidden;
+  }
+  .collapse-body {
+    padding: 10px 18px 12px;
+    border-top: 1px dashed #e5e7eb;
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.24s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card.open .collapse-body {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .cb-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .cb-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 12px;
+    color: #4b5563;
+  }
+  .cb-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .cb-list b { color: #b91c1c; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* Footer (Clean Single-Screen Only) */
+  .m-footer {
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    padding: 12px 24px 13px;
+    flex-shrink: 0;
+  }
+  .foot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    min-height: 40px;
+  }
+  .am-text { font-size: 13px; color: #4b5563; }
+  .am-text b { color: #111827; font-weight: 600; }
+
+  .foot-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+  .btn-primary {
+    background: #111827;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #1f2937; }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: #f9fafb; color: #111827; }
+
+  .footnote { font-size: 11px; color: #9ca3af; margin-top: 9px; line-height: 1.45; }
+
+  /* Existing Bottom-Right Renewal Dock */
+  .dock {
+    position: fixed; right: 24px; bottom: 24px; width: 280px;
+    background: #131c31; color: #fff; border-radius: 10px; padding: 14px 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); z-index: 90;
+  }
+  .dock-t { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .dock-s { font-size: 11.5px; color: #94a3b8; line-height: 1.45; margin-bottom: 10px; }
+  .dock-link {
+    width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22);
+    color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    cursor: pointer; margin-bottom: 8px;
+  }
+  .dock-cta {
+    width: 100%; background: #fff; color: #111827; border: none;
+    padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+
+/* V6: keep the compact frame and original disclosure controls. */
+:root{--bar:46px;--pad:28px;--accent:#a93614;--ink:#172033;--muted:#525c6c;--border:#dfe3e9}
+[hidden]{display:none!important}
+button,select{font-family:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid #4b8bed;outline-offset:-3px}
+body{color:var(--ink);-webkit-font-smoothing:antialiased}
+.dev-bar{height:var(--bar);padding:0 16px;gap:14px;overflow:auto;white-space:nowrap;scrollbar-width:thin}
+.dev-bar strong{font-size:14px;color:#fff}.dev-bar strong span{font-weight:400;color:#c6ccd7;font-size:13px}
+.dev-controls{gap:10px;margin:auto 0 auto auto}
+.dev-btn,.dev-reset,.dev-bar select{font-size:13px;padding:5px 10px;line-height:18px}
+.dev-btn{color:#c8ced9}.dev-bar select{color:#fff;background:#252c3b;border:1px solid #474f5d;border-radius:6px;height:32px;cursor:pointer}
+#tools{position:fixed;right:10px;top:9px;background:#14171f;color:white;border:1px solid #637186;padding:4px 9px;border-radius:6px;z-index:201;opacity:.45;cursor:pointer}
+#tools:hover{opacity:1}.clean{--bar:0px}.clean .dev-bar{display:none}
+.ma-shell{padding-top:var(--bar)}.ma-main{min-width:0}
+.backdrop{inset:var(--bar) 0 0;background:rgba(14,21,36,.56);backdrop-filter:blur(3px);padding:14px}
+.modal{border:0;position:relative;width:min(996px,94vw);border-radius:16px;max-height:calc(100dvh - var(--bar) - 28px);box-shadow:0 22px 70px #10172942,0 3px 10px #13264719}
+.m-header{isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#9f1c1b 0%,#bc2d1c 53%,#dd5022 100%);padding:26px 65px 26px var(--pad);gap:16px;min-height:154px}
+.m-header:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(ellipse 51% 135% at 89% 152%,transparent 0 10px,#fff2cd25 11px,transparent 12px 17px);mask-image:linear-gradient(115deg,transparent 38%,#000 85%)}
+.h-left{min-width:0;padding:0}.h-kicker{letter-spacing:0;color:#fff6ec;font-weight:500;font-size:15px;margin-bottom:5px}
+.h-title{font-size:clamp(28px,3.05vw,40px);line-height:1.14;letter-spacing:-.025em;margin:0 0 7px;font-weight:730;text-wrap:balance}
+.h-title.money{font-size:44px;font-variant-numeric:tabular-nums}
+.h-sub{font-size:15px;line-height:1.4;color:white;text-wrap:pretty}
+.h-right{display:block}
+.x-close{position:absolute;right:13px;top:12px;margin:0;width:33px;height:33px;color:white;font-weight:600;font-size:14px;border-radius:50%}
+.x-close svg{width:19px;height:19px}.x-close:disabled{cursor:default;background:#0002}
+.time-panel{background:#5e100d30;border:1px solid #ffffff30;min-width:265px;padding:13px 16px 14px;border-radius:12px}
+.tp-label{font-size:13px;letter-spacing:0;color:#fff;font-weight:500;margin-bottom:10px}.tp-date{color:#fff;font-weight:650}
+.t-block{border:0;border-radius:6px;color:#fff;background:#70181170;padding:8px 4px;min-width:46px}
+.t-num{font-size:21px;font-weight:650}.t-lbl{font-size:11px;letter-spacing:0;color:#fff9f4;font-weight:500}
+.t-colon{font-size:16px;color:#fffc}.timer-row{gap:6px}
+.past{display:none}.expired .past{display:block;font-weight:650;font-size:22px}.expired .timer-row{display:none}
+.expired .m-header{background:linear-gradient(113deg,#442024,#7f2923 65%,#a93e22)}
+.light .m-header{background:linear-gradient(111deg,#fff9f3,#ffe5d4);color:#2f201b}
+.light .m-header:after{background:repeating-radial-gradient(ellipse 51% 135% at 89% 152%,transparent 0 10px,#c4401324 11px,transparent 12px 17px)}
+.light .h-title{color:#9f250b}.light .h-kicker,.light .h-sub,.light .x-close,.light .tp-label,.light .tp-date,.light .t-lbl,.light .t-colon{color:#50342a}
+.light .time-panel{background:#ffffffb8;border-color:#efd5c6}.light .t-block{background:#f9e7db}.light .t-num{color:#992e0f}
+.m-body{min-height:0;flex:1 1 auto;padding:20px var(--pad);background:#f6f7f9;overscroll-behavior:contain}
+.grid{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.card{display:grid;position:relative;grid-template-rows:1fr auto;min-height:163px;border-color:var(--border);border-radius:12px;box-shadow:0 1px 3px #13264705}
+.card-main{padding:19px 20px 16px;align-items:center;grid-area:1/1}
+.cm-title{color:#242c3a;font-size:16px;font-weight:650;line-height:1.28;margin-bottom:11px}
+.cm-kpi{gap:10px;align-items:baseline}
+.cm-num{font-size:34px;font-weight:710;letter-spacing:-.025em;color:#111925}
+.cm-unit{font-size:15px;font-weight:450;line-height:1.36;color:var(--muted)}
+.collapse-trigger{background:#fafbfc;padding:11px 19px;min-height:52px;gap:14px;grid-area:2/1;align-self:end}
+.ct-left{font-size:14px;line-height:1.38;color:#454e5e;font-weight:400}
+.ct-badge{display:inline-flex;align-items:center;gap:4px;color:#364d73;font-size:13px}
+.ct-badge svg{transition:transform .16s ease}
+.card:hover,.card.open{border-color:#bbc6d5}
+.card.open .ct-badge svg{transform:rotate(180deg)}
+.card.open .ct-left{font-weight:600}
+.collapse-panel{grid-area:1/1;align-self:stretch;display:none;overflow:auto;scrollbar-width:thin}
+.card.open .collapse-panel{display:block;animation:show .18s ease-out}
+.card.open .card-main{visibility:hidden}
+.collapse-body{padding:9px 18px;border:0}
+.cb-list{gap:0}.cb-list li{font-size:13px;padding:3px 0;line-height:1.35}.cb-list b{color:#192333;font-weight:600;white-space:normal;text-align:right}
+.card.open .collapse-trigger{background:#f5f7fa}.card.open .collapse-panel{position:absolute;inset:0;align-content:center}
+.m-footer{padding:18px var(--pad);border-top:1px solid #e5e7eb}
+.footnote{margin:0;color:#606b7b;line-height:1.52;font-size:13px;max-width:620px}
+.footnote b{font-weight:550;color:#414d5e}
+.foot-row{gap:28px}.btn-primary{border-radius:24px;min-height:46px;font-size:16px;padding:12px 25px;background:#cf4700;font-weight:620}
+.btn-primary:hover{background:#b63d00}.btn-primary:disabled{opacity:.75;cursor:wait}
+#order{padding:46px 24px;text-align:center}#order p{margin:12px 0 22px;line-height:1.6;color:#495565}
+.confirmed .m-body,.confirmed .m-footer,.confirmed .m-header{display:none}
+@keyframes show{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.dev-bar strong span{display:none}.dev-bar strong{display:none}.dev-controls{margin:auto}}
+@media(max-height:720px) and (min-width:761px){
+.m-header{min-height:130px;padding-block:16px}.m-body{padding-block:13px}.card{min-height:151px}.grid{gap:10px}.card-main{padding-block:12px}.m-footer{padding-block:12px}.collapse-trigger{padding-block:8px;min-height:44px}.cm-num{font-size:30px}.cm-title{margin-bottom:8px}.cb-list li{padding:2px 0}.collapse-body{padding-block:5px}}
+@media(max-width:920px){:root{--pad:18px}.card-main{padding:16px}.collapse-trigger{padding:10px 15px;gap:8px}.ct-left{font-size:13px}.m-header{padding-right:51px}.time-panel{min-width:230px;padding:12px}.t-block{min-width:37px}.foot-row{gap:15px}.cm-unit{font-size:14px}.cm-title{font-size:15px}.card{min-height:177px}.h-title.money{font-size:36px}}
+@media(max-width:760px){
+:root{--pad:16px}.ma-sidebar{display:none}.dev-bar{padding-inline:8px}.dev-controls{gap:6px}.backdrop{padding:9px}.modal{width:100%;max-height:calc(100dvh - var(--bar) - 18px)}
+.m-header{display:block;min-height:auto;padding:18px var(--pad) 14px}.h-left{padding-right:26px}.h-title,.h-title.money{font-size:26px}.h-kicker,.h-sub{font-size:14px}
+.time-panel{padding:8px 10px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.tp-label{display:block;margin:0;font-size:12px}.tp-date{display:block;margin-top:3px}
+.timer-row{gap:3px}.t-block{min-width:28px;background:transparent;padding:0}.t-colon{padding-bottom:10px}.t-num{font-size:17px}.t-lbl{font-size:10px}.expired .past{font-size:17px}
+.grid{grid-template-columns:1fr;gap:10px}.m-body{padding:12px}.card{min-height:auto}.card-main{padding:13px 15px}.cm-title{margin-bottom:5px}.cm-num{font-size:26px}.collapse-trigger{min-height:42px;padding:9px 14px}
+.card.open .collapse-panel{position:static}.card.open .card-main{display:none}.cb-list li{font-size:13px}.foot-row{flex-direction:column;gap:10px}.foot-actions,.btn-primary{width:100%}.footnote{font-size:12px;line-height:1.36}.m-footer{padding:12px 16px}.btn-primary{min-height:42px;padding:11px 16px;font-size:15px}
+}
+@media(max-height:550px){.modal{overflow-y:auto}.m-body{flex:none;overflow:visible}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+
+<div class="dev-bar" lang="zh-CN">
+ <strong>My Alibaba <span> / 续签弹窗 · 示例数据</span></strong>
+ <div class="dev-controls">
+ <select id="headline" aria-label="主标题" onchange="render()"><option>A · 信保实收</option><option>B · 经营年限</option><option>C · 商品影响</option></select>
+ <div class="dev-grp"><button class="dev-btn active" id="lEn" onclick="setLang('en')">EN</button><button class="dev-btn" id="lZh" onclick="setLang('zh')">中文</button></div>
+ <div class="dev-grp"><button class="dev-btn active" id="sPre" onclick="setStage('pre')">到期前</button><button class="dev-btn" id="sPost" onclick="setStage('post')">断约当月</button><button class="dev-btn" id="sLater" onclick="setStage('later')">断约跨月</button></div>
+ <select id="theme" aria-label="配色" onchange="document.body.classList.toggle('light',this.selectedIndex===1)"><option>暖红</option><option>浅色</option></select>
+ <button class="dev-reset" id="wait" onclick="previewDelay()">体验首弹 5s</button>
+ <button class="dev-reset" onclick="reopenModal()">重播</button>
+ <button class="dev-reset" onclick="clean()">纯净模式</button>
+ </div>
+</div>
+<button id="tools" hidden onclick="clean()" aria-label="显示控制栏" title="显示控制栏 · P">☰</button>
+<!-- Simulated My Alibaba Shell -->
+<div class="ma-shell" inert aria-hidden="true">
+  <div class="ma-topbar">
+    <span class="ma-logo">Alibaba.com</span>
+    <span class="ma-sep"></span>
+    <span class="ma-sub">My Alibaba</span>
+  </div>
+  <div class="ma-workspace">
+    <div class="ma-sidebar">
+      <div class="nav-item active">Home</div>
+      <div class="nav-item">Messages</div>
+      <div class="nav-item">Orders</div>
+      <div class="nav-item">Products</div>
+      <div class="nav-item">Analytics</div>
+      <div class="nav-item">Marketing</div>
+      <div class="nav-item">Growth</div>
+    </div>
+    <div class="ma-main">
+      <div class="skel-card">
+        <div class="skel-line" style="width:32%;height:16px;margin-bottom:16px;"></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+          <div style="height:74px;background:#f7f8fa;border-radius:8px;"></div>
+          <div style="height:74px;background:#f7f8fa;border-radius:8px;"></div>
+          <div style="height:74px;background:#f7f8fa;border-radius:8px;"></div>
+          <div style="height:74px;background:#f7f8fa;border-radius:8px;"></div>
+        </div>
+      </div>
+      <div class="skel-card">
+        <div class="skel-line" style="width:55%;height:15px;"></div>
+        <div class="skel-line" style="width:85%;"></div>
+        <div class="skel-line" style="width:70%;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Existing Bottom-Right Renewal Dock -->
+<div class="dock" id="dock" hidden>
+  <div class="dock-t" id="dockTitle"></div>
+  <div class="dock-s" id="dockSub"></div>
+  <button class="dock-link" id="dockReopen" onclick="reopenModal()"></button>
+  <button class="dock-cta" id="dockCta" onclick="renew()"></button>
+</div>
+
+<!-- Production Push Modal -->
+<div class="backdrop" id="backdrop">
+  <div class="modal" role="dialog" aria-labelledby="hTitle">
+    <div class="m-header" id="mHeader">
+      <div class="h-left">
+        <div class="h-kicker" id="hKicker"></div>
+        <div class="h-title" id="hTitle"></div>
+        <div class="h-sub" id="hSub"></div>
+      </div>
+
+      <!-- Right Column: X cleanly above Unified Segmented Time Panel -->
+      <div class="h-right">
+        <button class="x-close" id="x" onclick="handleCloseClick()" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="time-panel">
+          <div class="tp-label">
+            <span id="tpLabel"></span>
+            <span class="tp-date" id="tpDate"></span>
+          </div>
+          <div class="past" id="past"></div><div class="timer-row">
+            <div class="t-block"><div class="t-num" id="cdD">28</div><div class="t-lbl" id="lblD">DAYS</div></div>
+            <div class="t-colon">:</div>
+            <div class="t-block"><div class="t-num" id="cdH">14</div><div class="t-lbl" id="lblH">HRS</div></div>
+            <div class="t-colon">:</div>
+            <div class="t-block"><div class="t-num" id="cdM">30</div><div class="t-lbl" id="lblM">MIN</div></div>
+            <div class="t-colon">:</div>
+            <div class="t-block"><div class="t-num" id="cdS">58</div><div class="t-lbl" id="lblS">SEC</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Body: Clean 2x2 Expandable Collapse Cards -->
+    <div class="m-body">
+      <div class="grid">
+        <!-- Card 1 -->
+        <div class="card" id="card1">
+          <div class="card-main">
+            <div class="cm-left">
+              <div class="cm-title" id="t1"></div>
+              <div class="cm-kpi">
+                <span class="cm-num" id="n1">248</span>
+                <span class="cm-unit" id="u1"></span>
+              </div>
+            </div>
+          </div>
+          <button class="collapse-trigger" onclick="toggleCard(1)">
+            <span class="ct-left">
+              
+              <span id="ct1"></span>
+            </span>
+            <span class="ct-badge"><span id="cb1"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span>
+          </button>
+          <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body1"></div></div></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card" id="card2">
+          <div class="card-main">
+            <div class="cm-left">
+              <div class="cm-title" id="t2"></div>
+              <div class="cm-kpi">
+                <span class="cm-num" id="n2">86</span>
+                <span class="cm-unit" id="u2"></span>
+              </div>
+            </div>
+          </div>
+          <button class="collapse-trigger" onclick="toggleCard(2)">
+            <span class="ct-left">
+              
+              <span id="ct2"></span>
+            </span>
+            <span class="ct-badge"><span id="cb2"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span>
+          </button>
+          <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body2"></div></div></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card" id="card3">
+          <div class="card-main">
+            <div class="cm-left">
+              <div class="cm-title" id="t3"></div>
+              <div class="cm-kpi">
+                <span class="cm-num" id="n3">24</span>
+                <span class="cm-unit" id="u3"></span>
+              </div>
+            </div>
+          </div>
+          <button class="collapse-trigger" onclick="toggleCard(3)">
+            <span class="ct-left">
+              
+              <span id="ct3"></span>
+            </span>
+            <span class="ct-badge"><span id="cb3"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span>
+          </button>
+          <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body3"></div></div></div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card" id="card4">
+          <div class="card-main">
+            <div class="cm-left">
+              <div class="cm-title" id="t4"></div>
+              <div class="cm-kpi">
+                <span class="cm-num" id="n4">4</span>
+                <span class="cm-unit" id="u4"></span>
+              </div>
+            </div>
+          </div>
+          <button class="collapse-trigger" onclick="toggleCard(4)">
+            <span class="ct-left">
+              
+              <span id="ct4"></span>
+            </span>
+            <span class="ct-badge"><span id="cb4"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span>
+          </button>
+          <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body4"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="order" hidden role="status"></div>
+    <div class="m-footer" id="mFooter">
+      <div class="foot-row">
+        <div class="footnote" id="footnoteText"></div>
+        <div class="foot-actions">
+          <button class="btn-primary" id="btnPrimary" onclick="renew()"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let lang='en',stage='pre',waiting=0,loading=false,completed=false,seq=0;
+const xMark=$('x').innerHTML;
+const tr=(en,zh)=>lang==='zh'?zh:en;
+const details=[[[["Active products (ready to order)","248 (96)"],["Premium / Bestsellers","32 / 8"],["5.0+ high-scoring listings","64"],["Traffic-driving listings (last 30d)","182"]],[["Buyers with inquiries in 30 days","86"],["L2 professional buyers","18"],["L3 core importers","7"],["30-day KWA ad spend","USD 1,240"]],[["30-day orders / payments received","24 / USD 18,600"],["180-day orders / payments received","132 / USD 98,600"],["90-day reorder rate","32.0%"]],[["Store rating at snapshot","4 stars"],["Years on Alibaba.com","7 years"],["Campaigns affected","Super September / March Expo"]]],[[["在线有效品（含可交易品）","248（96）"],["实力优品 / 爆品","32 / 8"],["5.0 分以上高分商品","64"],["近 30 天有访问动销品","182"]],[["近 30 天商机买家数","86 位"],["L2 专业买家","18 位"],["L3 核心大买家","7 位"],["近 30 天 KWA 广告消耗","USD 1,240"]],[["近 30 天订单 / 实收","24 单 / USD 18,600"],["近 180 天订单 / 实收","132 单 / USD 98,600"],["近 90 天老客复购率","32.0%"]],[["快照时店铺星等级","4 星"],["认证在站年限","7 年"],["可能影响的大促提报","九月采购节 / 三月新贸节"]]]];
+function copy(){
+ const pre=stage==='pre', same=stage==='post', h=$('headline').selectedIndex;
+ const heads=[
+ [tr('Trade Assurance payments received over 30 days','近 30 天信保实收金额'),'US$18,600',pre?tr('Renew to keep your store open for new orders.','及时续签，让店铺持续接单。'):tr('Renew to reopen your store. Some traffic may take time to recover.','续签后可重新开店，部分流量需重新积累。')],
+ ['Indus Exports',tr('7 years on Alibaba.com','在阿里巴巴国际站经营 7 年'),pre?tr('Keep your products visible and stay connected with buyers.','保住商品曝光，让买家继续找到你。'):tr('Renew to relist your products and reconnect with buyers.','续签后可重新上架商品，继续承接商机。')],
+ ['Indus Exports',pre?tr('248 products face delisting','248 个商品面临下架'):tr('248 products delisted','248 个商品已下架'),pre?tr('Renew to keep your products in search results.','及时续签，让买家继续通过搜索找到你的商品。'):tr('Renew to relist. Previous traffic may not fully return.','续签后可重新上架，原有流量未必能全部恢复。')]
+ ];
+ const entries=details[lang==='zh'?1:0].map(x=>x.slice());
+ entries[3].push([tr('Membership lapse of a year or more','断约一年及以上'),tr('Seniority resets','在站年限清零')]);
+ const groups=[
+ [tr('Products & traffic','商品与流量'),
+ pre?tr('Search visibility at risk','商品曝光面临中断'):tr('Products offline','商品已下架'),
+ h===2?'96':'248',h===2?(pre?tr('ready-to-order products','个可直接交易商品'):tr('previously ready to order','个原可交易商品')):(pre?tr('active products','个在线商品'):tr('previously active products','个原在线商品')),
+ pre?tr('Buyers will lose access to saved listings.','买家将无法查看已收藏的商品。'):tr('You can relist after renewal. Traffic may take time to return.','续签后可重新上架，部分流量需重新积累。')],
+ [tr('Buyer inquiries & ads','买家商机与广告'),
+ pre?tr('New inquiries will stop','新询盘将中断'):tr('New inquiries paused','新询盘已中断'),
+ '86',tr('interested buyers in 30 days','位商机买家 · 近 30 天'),
+ pre?tr('Ad targeting and keyword scores will pause.','广告人群模型与关键词质量分将暂停更新。'):tr('Ads may need a new learning period when restarted.','广告重启后可能需要重新积累人群数据。')],
+ [tr('Trade Assurance orders','信保交易'),
+ pre?tr('Trade Assurance orders at risk','信保交易面临中断'):tr('New Trade Assurance orders paused','新信保订单已暂停'),
+ '24',pre?tr('orders in 30 days','笔订单 · 近 30 天'):tr('orders in the 30-day snapshot','笔订单 · 30 天快照'),
+ pre?tr('Returning buyers will lose their usual checkout option.','老买家将无法通过原信保通道续单。'):tr('You can no longer draft new orders for buyers.','暂时无法为买家起草新信保订单。')],
+ [tr('Store rating & seniority','店铺星等级与年限'),
+ pre?tr('Store rating at risk','店铺星等级面临重置'):same?tr('You can still keep your rating','仍可保留店铺星等级'):tr('Your rating needs to be earned again','店铺星等级需重新评定'),
+ '4',h===1?(pre?tr('star rating','星店铺'):tr('stars before expiry','星 · 到期前')):(pre?tr('stars · 7 years on Alibaba.com','星店铺 · 在站 7 年'):tr('stars before expiry · 7 years on site','星 · 到期前已经营 7 年')),
+ pre?tr('Renew by the end of your expiry month to keep your stars.','在合同到期当月结束前续签，可保留星等级。'):same?tr('Renew by Jan 31 to keep your stars.','1 月 31 日前（含当日）续签可保留星等级。'):tr('Renew to start rebuilding your store rating.','续签后可重新积累店铺星等级。')]
+ ];
+ if(!pre&&h===2){groups[0][1]=tr('Search visibility interrupted','搜索曝光已中断');groups[0][4]=tr('Buyers can no longer open saved listings.','买家暂时无法打开已收藏的商品。')}
+ if(!pre&&h===0)groups[0][4]=tr('Renew to relist your products.','续签后可重新上架商品。');
+ return {head:heads[h],cards:groups.map(([label,title,val,unit,trigger],i)=>({label,title,val,unit,trigger,items:entries[i],badge:tr('Details','明细')})),
+ badgeOpen:tr('Back','收起'),tpLabelPre:tr('Expires in','距离到期'),tpLabelPost:tr('Expired on','合同到期日'),tpDate:tr('Jan 7, 2027','2027 年 1 月 7 日'),
+ cd:tr(['Days','Hrs','Min','Sec'],['天','时','分','秒']),past:same?tr('5 days ago','已到期 5 天'):tr('26 days ago','已到期 26 天'),
+ btnRenew:loading?tr('Creating order…','正在创建订单…'):tr('Renew current plan','按当前方案续签'),
+ footnote:tr('<b>Store data as of Dec 10, 2026.</b> Benefits and eligibility are subject to Alibaba.com’s policies and your service agreement.','<b>经营数据截至 2026 年 12 月 10 日。</b>权益保留及年限规则以阿里巴巴国际站官方公告与服务协议为准。'),
+ dockTitle:tr('Membership expires Jan 7, 2027','会员将于 2027 年 1 月 7 日到期'),dockSub:tr('Renew to keep your store open.','请及时续签，保持店铺营业。'),dockReopen:tr('View impact on your store','查看对店铺的影响'),dockCta:tr('Renew current plan','按当前方案续签')};
+}
+let preSec=28*86400+14*3600+30*60+58,postSec=0;
+const deadline=Date.now()+preSec*1000;
+function updateClockDOM() {
+  const s = stage === 'pre' ? preSec : postSec;
+  document.getElementById('cdD').textContent = String(Math.floor(s / 86400)).padStart(2, '0');
+  document.getElementById('cdH').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+  document.getElementById('cdM').textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  document.getElementById('cdS').textContent = String(s % 60).padStart(2, '0');
+}
+
+
+function render() {
+  const t=copy();document.documentElement.lang=lang==='en'?'en':'zh-CN';
+  document.body.classList.toggle('expired',stage!=='pre');
+  $('hTitle').classList.toggle('money',$('headline').selectedIndex===0);
+  $('past').textContent=t.past;
+  $('x').ariaLabel=tr('Close','关闭');
+  const isPre = stage === 'pre';
+  document.getElementById('hKicker').textContent = t.head[0];
+  document.getElementById('hTitle').textContent = t.head[1];
+  document.getElementById('hSub').textContent = t.head[2];
+
+  document.getElementById('tpLabel').textContent = isPre ? t.tpLabelPre : t.tpLabelPost;
+  document.getElementById('tpDate').textContent = t.tpDate;
+  ['lblD','lblH','lblM','lblS'].forEach((id, i) => document.getElementById(id).textContent = t.cd[i]);
+  updateClockDOM();
+  if(completed) showResult();
+
+  t.cards.forEach((c, idx) => {
+    const i = idx + 1;
+    const isOpen = document.getElementById('card' + i).classList.contains('open');
+    document.getElementById('t' + i).textContent = c.title;
+    document.getElementById('u' + i).textContent = c.unit;
+    document.getElementById('ct' + i).textContent = isOpen ? c.label : c.trigger;
+    document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : c.badge;
+    document.getElementById('n' + i).textContent = c.val;
+
+    const trigger=$('card'+i).querySelector('.collapse-trigger');
+    trigger.setAttribute('aria-expanded',String(isOpen));
+    trigger.setAttribute('aria-controls','body'+i);
+    $('body'+i).setAttribute('aria-hidden', String(!isOpen));
+    const listHtml = c.items.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
+    document.getElementById('body' + i).innerHTML = `<ul class="cb-list">${listHtml}</ul>`;
+  });
+
+  
+  document.getElementById('btnPrimary').textContent = t.btnRenew;
+  document.getElementById('footnoteText').innerHTML = t.footnote;
+
+  document.getElementById('dockTitle').textContent = t.dockTitle;
+  document.getElementById('dockSub').textContent = t.dockSub;
+  document.getElementById('dockReopen').textContent = t.dockReopen;
+  document.getElementById('dockCta').textContent = t.dockCta;
+}
+
+
+function toggleCard(i){
+ $('card'+i).classList.toggle('open');render();
+}
+function setLang(l) {
+  lang = l;
+  document.getElementById('lEn').classList.toggle('active', l === 'en');
+  document.getElementById('lZh').classList.toggle('active', l === 'zh');
+  render();
+}
+
+
+function setStage(s){
+ stage=s;
+ ['pre','post','later'].forEach((key,i)=>$(['sPre','sPost','sLater'][i]).classList.toggle('active',s===key));
+ reopenModal();
+}
+function handleCloseClick(){if(!loading&&Date.now()>=waiting)actuallyClose()}
+function actuallyClose(){
+ const bd=$('backdrop'), dock=stage==='pre'&&!completed;
+ bd.classList.toggle('to-dock',dock);bd.classList.add('hidden');bd.inert=true;
+ $('dock').hidden=!dock;if(dock)$('dockReopen').focus({preventScroll:true});
+}
+function reopenModal(){
+ seq++;loading=false;completed=false;waiting=0;
+ const bd=$('backdrop');bd.classList.remove('confirmed','hidden','to-dock');bd.inert=false;
+ $('dock').hidden=true;$('order').hidden=true;$('btnPrimary').disabled=false;
+ for(let i=1;i<=4;i++)$('card'+i).classList.remove('open');
+ document.querySelector('.m-body').scrollTop=0;
+ render();tick();
+}
+function showResult(){
+ $('backdrop').classList.add('confirmed');$('order').hidden=false;
+ $('order').innerHTML='<h2>'+tr('Renewal order created','已创建续签订单')+'</h2><p>'+tr('Complete payment to renew your membership.','完成付款后，续签才会生效。')+'<br><small>'+tr('Demo only. No order or payment was submitted.','仅为演示，未实际下单或扣款。')+'</small></p><button id="done" onclick="actuallyClose()" class="btn-primary">'+tr('Done','完成')+'</button>';
+ $('done').focus({preventScroll:true});
+}
+function renew(){
+ if(loading||completed)return;
+ if($('backdrop').classList.contains('hidden'))reopenModal();
+ const id=++seq;loading=true;$('btnPrimary').disabled=true;waiting=0;render();tick();
+ setTimeout(()=>{if(seq!==id)return;loading=false;completed=true;showResult()},500)
+}
+function previewDelay(){setStage('pre');waiting=Date.now()+5000;tick()}
+function tick(){
+ const n=Math.ceil((waiting-Date.now())/1000);
+ $('x').disabled=n>0||loading;
+ if(n>0)$('x').textContent=n+'s';else if(!$('x').querySelector('svg'))$('x').innerHTML=xMark;
+ const t=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+ if(t!==preSec){preSec=t;updateClockDOM()}
+}
+function clean(){$('tools').hidden=!document.body.classList.toggle('clean')}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('backdrop').classList.contains('hidden'))handleCloseClick();
+ if(e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)clean()
+});
+setInterval(tick,250);render();tick();
+</script>
+</body>
+</html>
