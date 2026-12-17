@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>My Alibaba · Membership renewal | PK v6</title>
+<title>My Alibaba — Membership Renewal Push Modal (B2B Production Prototype)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -281,6 +281,56 @@
   .card.locked .cm-num { color: #374151; opacity: 0.78; }
   .cm-unit { font-size: 13px; color: #6b7280; font-weight: 500; }
 
+  .lock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(3px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card.locked .lock-pill {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @keyframes lockSnap {
+    0% { transform: scale(0.82); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  .cm-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #fef2f2;
+    border: 1px solid transparent;
+    color: #b91c1c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .card.locked .cm-icon {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+    animation: lockSnap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cm-icon .ico-lock { display: none; }
+  .card.locked .cm-icon .ico-orig { display: none; }
+  .card.locked .cm-icon .ico-lock { display: block; }
+
   /* Card Collapse Trigger Row (Clean ▸ headline row) */
   .collapse-trigger {
     width: 100%;
@@ -372,6 +422,18 @@
   .cb-list li:last-child { border-bottom: none; padding-bottom: 0; }
   .cb-list b { color: #b91c1c; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+  /* Card Collapse Block — Designer Exploration Modes: Muted (置灰) vs. Strikethrough (划线) */
+  .fold-muted .collapse-trigger { background: #f3f4f6; border-top-color: #e5e7eb; }
+  .fold-muted .ct-left { color: #9ca3af; }
+  .fold-muted .tri { color: #9ca3af; }
+  .fold-muted .collapse-panel { background: #f9fafb; }
+  .fold-muted .cb-list li { color: #9ca3af; border-bottom-color: #eceef2; }
+  .fold-muted .cb-list b { color: #9ca3af; font-weight: 600; }
+
+  .fold-strike .ct-left span { text-decoration: line-through; text-decoration-color: rgba(185, 28, 28, 0.55); color: #6b7280; }
+  .fold-strike .cb-list li span { color: #6b7280; }
+  .fold-strike .cb-list b { text-decoration: line-through; text-decoration-thickness: 1.5px; color: #991b1b; opacity: 0.78; }
+
   /* Footer (Clean Single-Screen Only) */
   .m-footer {
     background: #ffffff;
@@ -433,106 +495,35 @@
     width: 100%; background: #fff; color: #111827; border: none;
     padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-
-/* V6: keep the compact frame and original disclosure controls. */
-:root{--bar:46px;--pad:28px;--accent:#a93614;--ink:#172033;--muted:#525c6c;--border:#dfe3e9}
-[hidden]{display:none!important}
-button,select{font-family:inherit}
-button:focus-visible,select:focus-visible{outline:3px solid #4b8bed;outline-offset:-3px}
-body{color:var(--ink);-webkit-font-smoothing:antialiased}
-.dev-bar{height:var(--bar);padding:0 16px;gap:14px;overflow:auto;white-space:nowrap;scrollbar-width:thin}
-.dev-bar strong{font-size:14px;color:#fff}.dev-bar strong span{font-weight:400;color:#c6ccd7;font-size:13px}
-.dev-controls{gap:10px;margin:auto 0 auto auto}
-.dev-btn,.dev-reset,.dev-bar select{font-size:13px;padding:5px 10px;line-height:18px}
-.dev-btn{color:#c8ced9}.dev-bar select{color:#fff;background:#252c3b;border:1px solid #474f5d;border-radius:6px;height:32px;cursor:pointer}
-#tools{position:fixed;right:10px;top:9px;background:#14171f;color:white;border:1px solid #637186;padding:4px 9px;border-radius:6px;z-index:201;opacity:.45;cursor:pointer}
-#tools:hover{opacity:1}.clean{--bar:0px}.clean .dev-bar{display:none}
-.ma-shell{padding-top:var(--bar)}.ma-main{min-width:0}
-.backdrop{inset:var(--bar) 0 0;background:rgba(14,21,36,.56);backdrop-filter:blur(3px);padding:14px}
-.modal{border:0;position:relative;width:min(996px,94vw);border-radius:16px;max-height:calc(100dvh - var(--bar) - 28px);box-shadow:0 22px 70px #10172942,0 3px 10px #13264719}
-.m-header{isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#9f1c1b 0%,#bc2d1c 53%,#dd5022 100%);padding:26px 65px 26px var(--pad);gap:16px;min-height:154px}
-.m-header:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(ellipse 51% 135% at 89% 152%,transparent 0 10px,#fff2cd25 11px,transparent 12px 17px);mask-image:linear-gradient(115deg,transparent 38%,#000 85%)}
-.h-left{min-width:0;padding:0}.h-kicker{letter-spacing:0;color:#fff6ec;font-weight:500;font-size:15px;margin-bottom:5px}
-.h-title{font-size:clamp(28px,3.05vw,40px);line-height:1.14;letter-spacing:-.025em;margin:0 0 7px;font-weight:730;text-wrap:balance}
-.h-title.money{font-size:44px;font-variant-numeric:tabular-nums}
-.h-sub{font-size:15px;line-height:1.4;color:white;text-wrap:pretty}
-.h-right{display:block}
-.x-close{position:absolute;right:13px;top:12px;margin:0;width:33px;height:33px;color:white;font-weight:600;font-size:14px;border-radius:50%}
-.x-close svg{width:19px;height:19px}.x-close:disabled{cursor:default;background:#0002}
-.time-panel{background:#5e100d30;border:1px solid #ffffff30;min-width:265px;padding:13px 16px 14px;border-radius:12px}
-.tp-label{font-size:13px;letter-spacing:0;color:#fff;font-weight:500;margin-bottom:10px}.tp-date{color:#fff;font-weight:650}
-.t-block{border:0;border-radius:6px;color:#fff;background:#70181170;padding:8px 4px;min-width:46px}
-.t-num{font-size:21px;font-weight:650}.t-lbl{font-size:11px;letter-spacing:0;color:#fff9f4;font-weight:500}
-.t-colon{font-size:16px;color:#fffc}.timer-row{gap:6px}
-.past{display:none}.expired .past{display:block;font-weight:650;font-size:22px}.expired .timer-row{display:none}
-.expired .m-header{background:linear-gradient(113deg,#442024,#7f2923 65%,#a93e22)}
-.light .m-header{background:linear-gradient(111deg,#fff9f3,#ffe5d4);color:#2f201b}
-.light .m-header:after{background:repeating-radial-gradient(ellipse 51% 135% at 89% 152%,transparent 0 10px,#c4401324 11px,transparent 12px 17px)}
-.light .h-title{color:#9f250b}.light .h-kicker,.light .h-sub,.light .x-close,.light .tp-label,.light .tp-date,.light .t-lbl,.light .t-colon{color:#50342a}
-.light .time-panel{background:#ffffffb8;border-color:#efd5c6}.light .t-block{background:#f9e7db}.light .t-num{color:#992e0f}
-.m-body{min-height:0;flex:1 1 auto;padding:20px var(--pad);background:#f6f7f9;overscroll-behavior:contain}
-.grid{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-.card{display:grid;position:relative;grid-template-rows:1fr auto;min-height:163px;border-color:var(--border);border-radius:12px;box-shadow:0 1px 3px #13264705}
-.card-main{padding:19px 20px 16px;align-items:center;grid-area:1/1}
-.cm-title{color:#242c3a;font-size:16px;font-weight:650;line-height:1.28;margin-bottom:11px}
-.cm-kpi{gap:10px;align-items:baseline}
-.cm-num{font-size:34px;font-weight:710;letter-spacing:-.025em;color:#111925}
-.cm-unit{font-size:15px;font-weight:450;line-height:1.36;color:var(--muted)}
-.collapse-trigger{background:#fafbfc;padding:11px 19px;min-height:52px;gap:14px;grid-area:2/1;align-self:end}
-.ct-left{font-size:14px;line-height:1.38;color:#454e5e;font-weight:400}
-.ct-badge{display:inline-flex;align-items:center;gap:4px;color:#364d73;font-size:13px}
-.ct-badge svg{transition:transform .16s ease}
-.card:hover,.card.open{border-color:#bbc6d5}
-.card.open .ct-badge svg{transform:rotate(180deg)}
-.card.open .ct-left{font-weight:600}
-.collapse-panel{grid-area:1/1;align-self:stretch;display:none;overflow:auto;scrollbar-width:thin}
-.card.open .collapse-panel{display:block;animation:show .18s ease-out}
-.card.open .card-main{visibility:hidden}
-.collapse-body{padding:9px 18px;border:0}
-.cb-list{gap:0}.cb-list li{font-size:13px;padding:3px 0;line-height:1.35}.cb-list b{color:#192333;font-weight:600;white-space:normal;text-align:right}
-.card.open .collapse-trigger{background:#f5f7fa}.card.open .collapse-panel{position:absolute;inset:0;align-content:center}
-.m-footer{padding:18px var(--pad);border-top:1px solid #e5e7eb}
-.footnote{margin:0;color:#606b7b;line-height:1.52;font-size:13px;max-width:620px}
-.footnote b{font-weight:550;color:#414d5e}
-.foot-row{gap:28px}.btn-primary{border-radius:24px;min-height:46px;font-size:16px;padding:12px 25px;background:#cf4700;font-weight:620}
-.btn-primary:hover{background:#b63d00}.btn-primary:disabled{opacity:.75;cursor:wait}
-#order{padding:46px 24px;text-align:center}#order p{margin:12px 0 22px;line-height:1.6;color:#495565}
-.confirmed .m-body,.confirmed .m-footer,.confirmed .m-header{display:none}
-@keyframes show{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
-@media(max-width:1100px){.dev-bar strong span{display:none}.dev-bar strong{display:none}.dev-controls{margin:auto}}
-@media(max-height:720px) and (min-width:761px){
-.m-header{min-height:130px;padding-block:16px}.m-body{padding-block:13px}.card{min-height:151px}.grid{gap:10px}.card-main{padding-block:12px}.m-footer{padding-block:12px}.collapse-trigger{padding-block:8px;min-height:44px}.cm-num{font-size:30px}.cm-title{margin-bottom:8px}.cb-list li{padding:2px 0}.collapse-body{padding-block:5px}}
-@media(max-width:920px){:root{--pad:18px}.card-main{padding:16px}.collapse-trigger{padding:10px 15px;gap:8px}.ct-left{font-size:13px}.m-header{padding-right:51px}.time-panel{min-width:230px;padding:12px}.t-block{min-width:37px}.foot-row{gap:15px}.cm-unit{font-size:14px}.cm-title{font-size:15px}.card{min-height:177px}.h-title.money{font-size:36px}}
-@media(max-width:760px){
-:root{--pad:16px}.ma-sidebar{display:none}.dev-bar{padding-inline:8px}.dev-controls{gap:6px}.backdrop{padding:9px}.modal{width:100%;max-height:calc(100dvh - var(--bar) - 18px)}
-.m-header{display:block;min-height:auto;padding:18px var(--pad) 14px}.h-left{padding-right:26px}.h-title,.h-title.money{font-size:26px}.h-kicker,.h-sub{font-size:14px}
-.time-panel{padding:8px 10px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.tp-label{display:block;margin:0;font-size:12px}.tp-date{display:block;margin-top:3px}
-.timer-row{gap:3px}.t-block{min-width:28px;background:transparent;padding:0}.t-colon{padding-bottom:10px}.t-num{font-size:17px}.t-lbl{font-size:10px}.expired .past{font-size:17px}
-.grid{grid-template-columns:1fr;gap:10px}.m-body{padding:12px}.card{min-height:auto}.card-main{padding:13px 15px}.cm-title{margin-bottom:5px}.cm-num{font-size:26px}.collapse-trigger{min-height:42px;padding:9px 14px}
-.card.open .collapse-panel{position:static}.card.open .card-main{display:none}.cb-list li{font-size:13px}.foot-row{flex-direction:column;gap:10px}.foot-actions,.btn-primary{width:100%}.footnote{font-size:12px;line-height:1.36}.m-footer{padding:12px 16px}.btn-primary{min-height:42px;padding:11px 16px;font-size:15px}
-}
-@media(max-height:550px){.modal{overflow-y:auto}.m-body{flex:none;overflow:visible}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
+.dock:has(+ .backdrop:not(.hidden)), body:has(.backdrop:not(.hidden)) .dock { visibility:hidden; }
+  .foot-actions { margin-left:auto; }
+  .cm-icon { display:none; }
 </style>
 </head>
 <body>
 
-<div class="dev-bar" lang="zh-CN">
- <strong>My Alibaba <span> / 续签弹窗 · 示例数据</span></strong>
- <div class="dev-controls">
- <select id="headline" aria-label="主标题" onchange="render()"><option>A · 信保实收</option><option>B · 经营年限</option><option>C · 商品影响</option></select>
- <div class="dev-grp"><button class="dev-btn active" id="lEn" onclick="setLang('en')">EN</button><button class="dev-btn" id="lZh" onclick="setLang('zh')">中文</button></div>
- <div class="dev-grp"><button class="dev-btn active" id="sPre" onclick="setStage('pre')">到期前</button><button class="dev-btn" id="sPost" onclick="setStage('post')">断约当月</button><button class="dev-btn" id="sLater" onclick="setStage('later')">断约跨月</button></div>
- <select id="theme" aria-label="配色" onchange="document.body.classList.toggle('light',this.selectedIndex===1)"><option>暖红</option><option>浅色</option></select>
- <button class="dev-reset" id="wait" onclick="previewDelay()">体验首弹 5s</button>
- <button class="dev-reset" onclick="reopenModal()">重播</button>
- <button class="dev-reset" onclick="clean()">纯净模式</button>
- </div>
+<div class="dev-bar">
+  <div>My Alibaba 续签弹窗原型（仅单屏 · 点 × 直接收起 · 供设计对比折叠块置灰/划线）</div>
+  <div class="dev-controls">
+    <div class="dev-grp">
+      <button class="dev-btn active" id="fNormal" onclick="setFoldStyle('normal')">折叠块：常规</button>
+      <button class="dev-btn" id="fMuted" onclick="setFoldStyle('muted')">置灰</button>
+      <button class="dev-btn" id="fStrike" onclick="setFoldStyle('strike')">划线</button>
+    </div>
+    <div class="dev-grp">
+      <button class="dev-btn active" id="lEn" onclick="setLang('en')">English</button>
+      <button class="dev-btn" id="lZh" onclick="setLang('zh')">简体中文</button>
+    </div>
+    <div class="dev-grp">
+      <button class="dev-btn active" id="sPre" onclick="setStage('pre')">到期前（倒计时）</button>
+      <button class="dev-btn" id="sPost" onclick="setStage('post')">断约后（已逾期）</button>
+    </div>
+    <button class="dev-reset" onclick="reopenModal()">重新打开弹窗</button>
+  </div>
 </div>
-<button id="tools" hidden onclick="clean()" aria-label="显示控制栏" title="显示控制栏 · P">☰</button>
+
 <!-- Simulated My Alibaba Shell -->
-<div class="ma-shell" inert aria-hidden="true">
+<div class="ma-shell">
   <div class="ma-topbar">
     <span class="ma-logo">Alibaba.com</span>
     <span class="ma-sep"></span>
@@ -568,26 +559,25 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 </div>
 
 <!-- Existing Bottom-Right Renewal Dock -->
-<div class="dock" id="dock" hidden>
+<div class="dock" id="dock">
   <div class="dock-t" id="dockTitle"></div>
   <div class="dock-s" id="dockSub"></div>
   <button class="dock-link" id="dockReopen" onclick="reopenModal()"></button>
-  <button class="dock-cta" id="dockCta" onclick="renew()"></button>
+  <button class="dock-cta" id="dockCta" onclick="reopenModal()"></button>
 </div>
 
 <!-- Production Push Modal -->
 <div class="backdrop" id="backdrop">
-  <div class="modal" role="dialog" aria-labelledby="hTitle">
+  <div class="modal" role="dialog" aria-modal="true">
     <div class="m-header" id="mHeader">
       <div class="h-left">
-        <div class="h-kicker" id="hKicker"></div>
         <div class="h-title" id="hTitle"></div>
         <div class="h-sub" id="hSub"></div>
       </div>
 
       <!-- Right Column: X cleanly above Unified Segmented Time Panel -->
       <div class="h-right">
-        <button class="x-close" id="x" onclick="handleCloseClick()" aria-label="Close">
+        <button class="x-close" onclick="handleCloseClick()" aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -599,7 +589,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
             <span id="tpLabel"></span>
             <span class="tp-date" id="tpDate"></span>
           </div>
-          <div class="past" id="past"></div><div class="timer-row">
+          <div class="timer-row">
             <div class="t-block"><div class="t-num" id="cdD">28</div><div class="t-lbl" id="lblD">DAYS</div></div>
             <div class="t-colon">:</div>
             <div class="t-block"><div class="t-num" id="cdH">14</div><div class="t-lbl" id="lblH">HRS</div></div>
@@ -623,15 +613,20 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
               <div class="cm-kpi">
                 <span class="cm-num" id="n1">248</span>
                 <span class="cm-unit" id="u1"></span>
+                <span class="lock-pill" id="lp1"></span>
               </div>
+            </div>
+            <div class="cm-icon">
+              <svg class="ico-orig" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <svg class="ico-lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             </div>
           </div>
           <button class="collapse-trigger" onclick="toggleCard(1)">
             <span class="ct-left">
-              
+              <svg class="tri" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l5 4-5 4V4z"/></svg>
               <span id="ct1"></span>
             </span>
-            <span class="ct-badge"><span id="cb1"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span>
+            <span class="ct-badge" id="cb1"></span>
           </button>
           <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body1"></div></div></div>
         </div>
@@ -644,15 +639,20 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
               <div class="cm-kpi">
                 <span class="cm-num" id="n2">86</span>
                 <span class="cm-unit" id="u2"></span>
+                <span class="lock-pill" id="lp2"></span>
               </div>
+            </div>
+            <div class="cm-icon">
+              <svg class="ico-orig" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <svg class="ico-lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             </div>
           </div>
           <button class="collapse-trigger" onclick="toggleCard(2)">
             <span class="ct-left">
-              
+              <svg class="tri" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l5 4-5 4V4z"/></svg>
               <span id="ct2"></span>
             </span>
-            <span class="ct-badge"><span id="cb2"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span>
+            <span class="ct-badge" id="cb2"></span>
           </button>
           <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body2"></div></div></div>
         </div>
@@ -665,15 +665,20 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
               <div class="cm-kpi">
                 <span class="cm-num" id="n3">24</span>
                 <span class="cm-unit" id="u3"></span>
+                <span class="lock-pill" id="lp3"></span>
               </div>
+            </div>
+            <div class="cm-icon">
+              <svg class="ico-orig" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <svg class="ico-lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             </div>
           </div>
           <button class="collapse-trigger" onclick="toggleCard(3)">
             <span class="ct-left">
-              
+              <svg class="tri" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l5 4-5 4V4z"/></svg>
               <span id="ct3"></span>
             </span>
-            <span class="ct-badge"><span id="cb3"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span>
+            <span class="ct-badge" id="cb3"></span>
           </button>
           <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body3"></div></div></div>
         </div>
@@ -686,77 +691,218 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
               <div class="cm-kpi">
                 <span class="cm-num" id="n4">4</span>
                 <span class="cm-unit" id="u4"></span>
+                <span class="lock-pill" id="lp4"></span>
               </div>
+            </div>
+            <div class="cm-icon">
+              <svg class="ico-orig" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <svg class="ico-lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             </div>
           </div>
           <button class="collapse-trigger" onclick="toggleCard(4)">
             <span class="ct-left">
-              
+              <svg class="tri" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l5 4-5 4V4z"/></svg>
               <span id="ct4"></span>
             </span>
-            <span class="ct-badge"><span id="cb4"></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span>
+            <span class="ct-badge" id="cb4"></span>
           </button>
           <div class="collapse-panel"><div class="collapse-inner"><div class="collapse-body" id="body4"></div></div></div>
         </div>
       </div>
     </div>
 
-    <div id="order" hidden role="status"></div>
+    <!-- Clean Single-Screen Footer -->
     <div class="m-footer" id="mFooter">
       <div class="foot-row">
-        <div class="footnote" id="footnoteText"></div>
         <div class="foot-actions">
-          <button class="btn-primary" id="btnPrimary" onclick="renew()"></button>
+          <button class="btn-primary" id="btnPrimary" onclick="actuallyClose()"></button>
         </div>
       </div>
+      <div class="footnote" id="footnoteText"></div>
     </div>
   </div>
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
-let lang='en',stage='pre',waiting=0,loading=false,completed=false,seq=0;
-const xMark=$('x').innerHTML;
-const tr=(en,zh)=>lang==='zh'?zh:en;
-const details=[[[["Active products (ready to order)","248 (96)"],["Premium / Bestsellers","32 / 8"],["5.0+ high-scoring listings","64"],["Traffic-driving listings (last 30d)","182"]],[["Buyers with inquiries in 30 days","86"],["L2 professional buyers","18"],["L3 core importers","7"],["30-day KWA ad spend","USD 1,240"]],[["30-day orders / payments received","24 / USD 18,600"],["180-day orders / payments received","132 / USD 98,600"],["90-day reorder rate","32.0%"]],[["Store rating at snapshot","4 stars"],["Years on Alibaba.com","7 years"],["Campaigns affected","Super September / March Expo"]]],[[["在线有效品（含可交易品）","248（96）"],["实力优品 / 爆品","32 / 8"],["5.0 分以上高分商品","64"],["近 30 天有访问动销品","182"]],[["近 30 天商机买家数","86 位"],["L2 专业买家","18 位"],["L3 核心大买家","7 位"],["近 30 天 KWA 广告消耗","USD 1,240"]],[["近 30 天订单 / 实收","24 单 / USD 18,600"],["近 180 天订单 / 实收","132 单 / USD 98,600"],["近 90 天老客复购率","32.0%"]],[["快照时店铺星等级","4 星"],["认证在站年限","7 年"],["可能影响的大促提报","九月采购节 / 三月新贸节"]]]];
-function copy(){
- const pre=stage==='pre', same=stage==='post', h=$('headline').selectedIndex;
- const heads=[
- [tr('Trade Assurance payments received over 30 days','近 30 天信保实收金额'),'US$18,600',pre?tr('Renew to keep your store open for new orders.','及时续签，让店铺持续接单。'):tr('Renew to reopen your store. Some traffic may take time to recover.','续签后可重新开店，部分流量需重新积累。')],
- ['Indus Exports',tr('7 years on Alibaba.com','在阿里巴巴国际站经营 7 年'),pre?tr('Keep your products visible and stay connected with buyers.','保住商品曝光，让买家继续找到你。'):tr('Renew to relist your products and reconnect with buyers.','续签后可重新上架商品，继续承接商机。')],
- ['Indus Exports',pre?tr('248 products face delisting','248 个商品面临下架'):tr('248 products delisted','248 个商品已下架'),pre?tr('Renew to keep your products in search results.','及时续签，让买家继续通过搜索找到你的商品。'):tr('Renew to relist. Previous traffic may not fully return.','续签后可重新上架，原有流量未必能全部恢复。')]
- ];
- const entries=details[lang==='zh'?1:0].map(x=>x.slice());
- entries[3].push([tr('Membership lapse of a year or more','断约一年及以上'),tr('Seniority resets','在站年限清零')]);
- const groups=[
- [tr('Products & traffic','商品与流量'),
- pre?tr('Search visibility at risk','商品曝光面临中断'):tr('Products offline','商品已下架'),
- h===2?'96':'248',h===2?(pre?tr('ready-to-order products','个可直接交易商品'):tr('previously ready to order','个原可交易商品')):(pre?tr('active products','个在线商品'):tr('previously active products','个原在线商品')),
- pre?tr('Buyers will lose access to saved listings.','买家将无法查看已收藏的商品。'):tr('You can relist after renewal. Traffic may take time to return.','续签后可重新上架，部分流量需重新积累。')],
- [tr('Buyer inquiries & ads','买家商机与广告'),
- pre?tr('New inquiries will stop','新询盘将中断'):tr('New inquiries paused','新询盘已中断'),
- '86',tr('interested buyers in 30 days','位商机买家 · 近 30 天'),
- pre?tr('Ad targeting and keyword scores will pause.','广告人群模型与关键词质量分将暂停更新。'):tr('Ads may need a new learning period when restarted.','广告重启后可能需要重新积累人群数据。')],
- [tr('Trade Assurance orders','信保交易'),
- pre?tr('Trade Assurance orders at risk','信保交易面临中断'):tr('New Trade Assurance orders paused','新信保订单已暂停'),
- '24',pre?tr('orders in 30 days','笔订单 · 近 30 天'):tr('orders in the 30-day snapshot','笔订单 · 30 天快照'),
- pre?tr('Returning buyers will lose their usual checkout option.','老买家将无法通过原信保通道续单。'):tr('You can no longer draft new orders for buyers.','暂时无法为买家起草新信保订单。')],
- [tr('Store rating & seniority','店铺星等级与年限'),
- pre?tr('Store rating at risk','店铺星等级面临重置'):same?tr('You can still keep your rating','仍可保留店铺星等级'):tr('Your rating needs to be earned again','店铺星等级需重新评定'),
- '4',h===1?(pre?tr('star rating','星店铺'):tr('stars before expiry','星 · 到期前')):(pre?tr('stars · 7 years on Alibaba.com','星店铺 · 在站 7 年'):tr('stars before expiry · 7 years on site','星 · 到期前已经营 7 年')),
- pre?tr('Renew by the end of your expiry month to keep your stars.','在合同到期当月结束前续签，可保留星等级。'):same?tr('Renew by Jan 31 to keep your stars.','1 月 31 日前（含当日）续签可保留星等级。'):tr('Renew to start rebuilding your store rating.','续签后可重新积累店铺星等级。')]
- ];
- if(!pre&&h===2){groups[0][1]=tr('Search visibility interrupted','搜索曝光已中断');groups[0][4]=tr('Buyers can no longer open saved listings.','买家暂时无法打开已收藏的商品。')}
- if(!pre&&h===0)groups[0][4]=tr('Renew to relist your products.','续签后可重新上架商品。');
- return {head:heads[h],cards:groups.map(([label,title,val,unit,trigger],i)=>({label,title,val,unit,trigger,items:entries[i],badge:tr('Details','明细')})),
- badgeOpen:tr('Back','收起'),tpLabelPre:tr('Expires in','距离到期'),tpLabelPost:tr('Expired on','合同到期日'),tpDate:tr('Jan 7, 2027','2027 年 1 月 7 日'),
- cd:tr(['Days','Hrs','Min','Sec'],['天','时','分','秒']),past:same?tr('5 days ago','已到期 5 天'):tr('26 days ago','已到期 26 天'),
- btnRenew:loading?tr('Creating order…','正在创建订单…'):tr('Renew current plan','按当前方案续签'),
- footnote:tr('<b>Store data as of Dec 10, 2026.</b> Benefits and eligibility are subject to Alibaba.com’s policies and your service agreement.','<b>经营数据截至 2026 年 12 月 10 日。</b>权益保留及年限规则以阿里巴巴国际站官方公告与服务协议为准。'),
- dockTitle:tr('Membership expires Jan 7, 2027','会员将于 2027 年 1 月 7 日到期'),dockSub:tr('Renew to keep your store open.','请及时续签，保持店铺营业。'),dockReopen:tr('View impact on your store','查看对店铺的影响'),dockCta:tr('Renew current plan','按当前方案续签')};
-}
-let preSec=28*86400+14*3600+30*60+58,postSec=0;
-const deadline=Date.now()+preSec*1000;
+const I18N = {
+  en: {
+    titlePre: "US$18,600 in Trade Assurance orders over 30 days",
+    subPre: "Renew before expiry to keep your products visible and continue receiving orders.",
+    titlePost: "US$18,600 in Trade Assurance orders in the 30 days before expiry",
+    subPost: "Renew to relist your products. Some search traffic may take time to rebuild.",
+    postUnits: ["products listed before expiry","monthly inquiries before expiry","orders in the 30 days before expiry","stars before expiry · 7-year store"],
+    postTriggers: ["Buyers can no longer open saved product pages.","Ad keyword scores and audience data are dormant.","Returning buyers cannot use their usual checkout option.","Renew by Jan 31 to keep your stars. A lapse of a year or more resets seniority."],
+    footPost: "* Store data as of Jan 6, 2027. Benefits and seniority are subject to Alibaba.com policies and your service agreement.",
+    tpLabelPre: "TIME LEFT TO RENEW",
+    tpLabelPost: "OVERDUE DURATION",
+    tpDate: "Jan 7, 2027",
+    cd: ["DAYS", "HRS", "MIN", "SEC"],
+    badgeOpen: "Hide",
+    cards: [
+      {
+        title: "Products & Traffic",
+        titlePre: "Search visibility will drop",
+        titlePost: "Products are offline",
+        val: "248", from: 248, fmt: v => String(v),
+        unit: "active products",
+        trigger: "Products delisted; traffic and ranking weight stop",
+        triggerCompact: "Buyers will no longer be able to open listings they saved or viewed.",
+        badge: "Details", lockTag: "All Delisted",
+        items: [
+          ["Active products (ready to order)", "248 (96)"],
+          ["Premium / Bestsellers", "32 / 8"],
+          ["5.0+ high-scoring listings", "64"],
+          ["Traffic-driving listings (last 30d)", "182"]
+        ]
+      },
+      {
+        title: "Buyer Inquiries & Ads",
+        titlePre: "New inquiries will stop",
+        titlePost: "New inquiries have stopped",
+        val: "86", from: 86, fmt: v => String(v),
+        unit: "monthly inquiries",
+        trigger: "Business opportunities are cut off",
+        triggerCompact: "Ad keyword scores and audience data will go dormant.",
+        badge: "Details", lockTag: "Leads Cut Off",
+        items: [
+          ["Estimated monthly inquiries", "~86"],
+          ["L2 repeat buyers", "18"],
+          ["L3 core importers", "7"],
+          ["30-day KWA ad spend", "USD 1,240"]
+        ]
+      },
+      {
+        title: "Trade Assurance Orders",
+        titlePre: "New Trade Assurance orders will be blocked",
+        titlePost: "New Trade Assurance orders are blocked",
+        val: "24", from: 24, fmt: v => String(v),
+        unit: "orders in 30 days",
+        trigger: "Trade Assurance order flow change",
+        triggerCompact: "Returning buyers will lose their usual checkout option.",
+        badge: "Details", lockTag: "New Orders Locked",
+        items: [
+          ["Last 30d orders / order value", "24 / USD 18,600"],
+          ["Last 180d orders / order value", "132 / USD 98,600"],
+          ["90-day reorder rate", "32.0%"]
+        ]
+      },
+      {
+        title: "Star Rating & Seniority",
+        titlePre: "Store Rating & Seniority at Risk",
+        titlePost: "Your star rating can still be retained",
+        val: "4", from: 4, fmt: v => String(v),
+        unit: "star rating · 7-year store",
+        trigger: "Store rating and seniority at risk",
+        triggerCompact: "Renew within the expiry month to keep your stars. A lapse of a year or more resets seniority.",
+        badge: "Details", lockTag: "Unrated · Reset to Yr 1",
+        items: [
+          ["Store rating at snapshot", "4-Star (clears next cycle)"],
+          ["Estimated rebuild time", "30–60 days"],
+          ["S-tier campaign eligibility", "Super Sept / March Expo"],
+          ["Verified seniority badge", "7 years"]
+        ]
+      }
+    ],
+    btnRenew: "Renew current membership plan.",
+    footnote: "* Based on your store's 30-day historical performance as of Dec 10, 2026 for reference only. Actual status changes, benefit periods, and seniority rules are governed by Alibaba.com's official policies and service agreement.",
+    dockTitle: "Your membership expires in 28d 14hrs.",
+    dockSub: "Please confirm your renewal decision to keep your storefront and buyer inquiries uninterrupted.",
+    dockReopen: "View store expiry impact ↗",
+    dockCta: "Renew current membership plan."
+  },
+  zh: {
+    titlePre: "近 30 天，您的信保订单金额达 18,600 美元",
+    subPre: "到期前续签，保持商品在线，继续承接买家询盘和订单。",
+    titlePost: "到期前 30 天，您的信保订单金额达 18,600 美元",
+    subPost: "续签后可重新上架商品，部分搜索流量需要重新积累。",
+    postUnits: ["个到期前在售商品","条到期前月均商机","笔到期前 30 天订单","星（到期前）· 7 年老店"],
+    postTriggers: ["买家已无法访问此前收藏的商品页。","广告关键词质量分与人群模型已休眠。","复购买家已无法通过原有信保结账通道续单。","1 月 31 日前（含当日）续签可保留星等级，断约满一年将清零在站年限。"],
+    footPost: "* 数据截至 2027-01-06，仅供参考。具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
+    tpLabelPre: "距离合同到期仅剩",
+    tpLabelPost: "合同已逾期时长",
+    tpDate: "2027-01-07",
+    cd: ["天", "时", "分", "秒"],
+    badgeOpen: "收起",
+    cards: [
+      {
+        title: "商品与流量资产",
+        titlePre: "商品曝光与搜索权重将受影响",
+        titlePost: "商品已下架",
+        val: "248", from: 248, fmt: v => String(v),
+        unit: "个有效商品",
+        trigger: "商品资产下架，流量与曝光权重终止",
+        triggerCompact: "曾浏览或收藏商品的买家将无法继续访问商品页。",
+        badge: "展开明细", lockTag: "全部下架",
+        items: [
+          ["在线有效品（含可交易品）", "248（96）"],
+          ["实力优品 / 爆品", "32 / 8"],
+          ["5.0 分以上高分商品", "64"],
+          ["近 30 天有访问动销品", "182"]
+        ]
+      },
+      {
+        title: "商机与广告承接",
+        titlePre: "高价值买家商机将中断",
+        titlePost: "高价值买家商机已中断",
+        val: "86", from: 86, fmt: v => String(v),
+        unit: "条月均商机",
+        trigger: "商机承接中断，广告积累模型休眠",
+        triggerCompact: "广告关键词质量分与人群模型将休眠，重启后需重新积累。",
+        badge: "展开明细", lockTag: "商机中断",
+        items: [
+          ["月均潜在商机数", "约 86 条"],
+          ["L2 复购专业买家", "18 条"],
+          ["L3 核心大买家", "7 条"],
+          ["近 30 天 KWA 广告消耗", "USD 1,240"]
+        ]
+      },
+      {
+        title: "信保线上交易",
+        titlePre: "信保新单与续单将受阻",
+        titlePost: "信保新单与续单已受阻",
+        val: "24", from: 24, fmt: v => String(v),
+        unit: "笔近 30 天订单",
+        trigger: "交易与信保履约通道受阻",
+        triggerCompact: "复购买家将无法通过原有信保结账通道续单。",
+        badge: "展开明细", lockTag: "新单锁定",
+        items: [
+          ["近 30 天订单 / 订单金额", "24 单 / USD 18,600"],
+          ["近 180 天订单 / 订单金额", "132 单 / USD 98,600"],
+          ["近 90 天老客复购率", "32.0%"]
+        ]
+      },
+      {
+        title: "店铺星级与年限",
+        titlePre: "店铺星等级与在站年限面临风险",
+        titlePost: "店铺星等级仍可保留",
+        val: "4", from: 4, fmt: v => String(v),
+        unit: "星等级 · 7 年老店",
+        trigger: "店铺星等级与在站年限资产受损",
+        triggerCompact: "到期当月续签可保留星等级，断约满一年将清零在站年限。",
+        badge: "展开明细", lockTag: "星级清零 · 重置回第 1 年",
+        items: [
+          ["数据统计时星级", "4 星（次月清零）"],
+          ["星级重建周期", "30–60 天"],
+          ["S 级大促提报资格", "九月采购节 / 三月新贸节"],
+          ["认证在站年限标识", "7 年"]
+        ]
+      }
+    ],
+    btnRenew: "按当前方案续签",
+    footnote: "* 以上数据基于贵店截至 2026-12-10 的近 30 天经营表现统计，仅供参考；具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
+    dockTitle: "您的会员将在 28 天 14 小时后到期。",
+    dockSub: "请确认您的续签意向，避免店铺商品下架与商机承接中断。",
+    dockReopen: "查看店铺到期影响 ↗",
+    dockCta: "按当前方案续签"
+  }
+};
+
+let foldStyle = 'normal';
+let lang = 'en';
+let stage = 'pre';
+let preSec = 28 * 86400 + 14 * 3600 + 30 * 60 + 58;
+let postSec = 5 * 86400 + 8 * 3600 + 14 * 60 + 22;
+
 function updateClockDOM() {
   const s = stage === 'pre' ? preSec : postSec;
   document.getElementById('cdD').textContent = String(Math.floor(s / 86400)).padStart(2, '0');
@@ -765,44 +911,32 @@ function updateClockDOM() {
   document.getElementById('cdS').textContent = String(s % 60).padStart(2, '0');
 }
 
-
 function render() {
-  const t=copy();document.documentElement.lang=lang==='en'?'en':'zh-CN';
-  document.body.classList.toggle('expired',stage!=='pre');
-  $('hTitle').classList.toggle('money',$('headline').selectedIndex===0);
-  $('past').textContent=t.past;
-  $('x').ariaLabel=tr('Close','关闭');
+  const t = I18N[lang];
   const isPre = stage === 'pre';
-  document.getElementById('hKicker').textContent = t.head[0];
-  document.getElementById('hTitle').textContent = t.head[1];
-  document.getElementById('hSub').textContent = t.head[2];
+  document.getElementById('hTitle').textContent = isPre ? t.titlePre : t.titlePost;
+  document.getElementById('hSub').textContent = isPre ? t.subPre : t.subPost;
 
   document.getElementById('tpLabel').textContent = isPre ? t.tpLabelPre : t.tpLabelPost;
   document.getElementById('tpDate').textContent = t.tpDate;
   ['lblD','lblH','lblM','lblS'].forEach((id, i) => document.getElementById(id).textContent = t.cd[i]);
   updateClockDOM();
-  if(completed) showResult();
 
   t.cards.forEach((c, idx) => {
     const i = idx + 1;
     const isOpen = document.getElementById('card' + i).classList.contains('open');
-    document.getElementById('t' + i).textContent = c.title;
-    document.getElementById('u' + i).textContent = c.unit;
-    document.getElementById('ct' + i).textContent = isOpen ? c.label : c.trigger;
+    document.getElementById('t' + i).textContent = isPre ? c.titlePre : c.titlePost;
+    document.getElementById('u' + i).textContent = isPre ? c.unit : t.postUnits[idx];
+    document.getElementById('ct' + i).textContent = isPre ? c.triggerCompact : t.postTriggers[idx];
     document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : c.badge;
     document.getElementById('n' + i).textContent = c.val;
 
-    const trigger=$('card'+i).querySelector('.collapse-trigger');
-    trigger.setAttribute('aria-expanded',String(isOpen));
-    trigger.setAttribute('aria-controls','body'+i);
-    $('body'+i).setAttribute('aria-hidden', String(!isOpen));
     const listHtml = c.items.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
     document.getElementById('body' + i).innerHTML = `<ul class="cb-list">${listHtml}</ul>`;
   });
 
-  
   document.getElementById('btnPrimary').textContent = t.btnRenew;
-  document.getElementById('footnoteText').innerHTML = t.footnote;
+  document.getElementById('footnoteText').textContent = isPre ? t.footnote : t.footPost;
 
   document.getElementById('dockTitle').textContent = t.dockTitle;
   document.getElementById('dockSub').textContent = t.dockSub;
@@ -810,10 +944,23 @@ function render() {
   document.getElementById('dockCta').textContent = t.dockCta;
 }
 
-
-function toggleCard(i){
- $('card'+i).classList.toggle('open');render();
+function toggleCard(i) {
+  const card = document.getElementById('card' + i);
+  const isOpen = card.classList.toggle('open');
+  const t = I18N[lang];
+  document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : t.cards[i - 1].badge;
 }
+
+function setFoldStyle(style) {
+  foldStyle = style;
+  document.getElementById('fNormal').classList.toggle('active', style === 'normal');
+  document.getElementById('fMuted').classList.toggle('active', style === 'muted');
+  document.getElementById('fStrike').classList.toggle('active', style === 'strike');
+  const grid = document.querySelector('.grid');
+  grid.classList.toggle('fold-muted', style === 'muted');
+  grid.classList.toggle('fold-strike', style === 'strike');
+}
+
 function setLang(l) {
   lang = l;
   document.getElementById('lEn').classList.toggle('active', l === 'en');
@@ -821,51 +968,41 @@ function setLang(l) {
   render();
 }
 
+function setStage(s) {
+  stage = s;
+  document.getElementById('sPre').classList.toggle('active', s === 'pre');
+  document.getElementById('sPost').classList.toggle('active', s === 'post');
+  document.getElementById('dock').style.display = s === 'pre' ? 'block' : 'none';
+  reopenModal();
+}
 
-function setStage(s){
- stage=s;
- ['pre','post','later'].forEach((key,i)=>$(['sPre','sPost','sLater'][i]).classList.toggle('active',s===key));
- reopenModal();
+function handleCloseClick() {
+  actuallyClose();
 }
-function handleCloseClick(){if(!loading&&Date.now()>=waiting)actuallyClose()}
-function actuallyClose(){
- const bd=$('backdrop'), dock=stage==='pre'&&!completed;
- bd.classList.toggle('to-dock',dock);bd.classList.add('hidden');bd.inert=true;
- $('dock').hidden=!dock;if(dock)$('dockReopen').focus({preventScroll:true});
+
+function actuallyClose() {
+  const bd = document.getElementById('backdrop');
+  if (stage === 'pre') bd.classList.add('to-dock');
+  bd.classList.add('hidden');
 }
-function reopenModal(){
- seq++;loading=false;completed=false;waiting=0;
- const bd=$('backdrop');bd.classList.remove('confirmed','hidden','to-dock');bd.inert=false;
- $('dock').hidden=true;$('order').hidden=true;$('btnPrimary').disabled=false;
- for(let i=1;i<=4;i++)$('card'+i).classList.remove('open');
- document.querySelector('.m-body').scrollTop=0;
- render();tick();
+
+function reopenModal() {
+  const bd = document.getElementById('backdrop');
+  bd.classList.remove('hidden', 'to-dock');
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('card' + i).classList.remove('open');
+  }
+  render();
 }
-function showResult(){
- $('backdrop').classList.add('confirmed');$('order').hidden=false;
- $('order').innerHTML='<h2>'+tr('Renewal order created','已创建续签订单')+'</h2><p>'+tr('Complete payment to renew your membership.','完成付款后，续签才会生效。')+'<br><small>'+tr('Demo only. No order or payment was submitted.','仅为演示，未实际下单或扣款。')+'</small></p><button id="done" onclick="actuallyClose()" class="btn-primary">'+tr('Done','完成')+'</button>';
- $('done').focus({preventScroll:true});
-}
-function renew(){
- if(loading||completed)return;
- if($('backdrop').classList.contains('hidden'))reopenModal();
- const id=++seq;loading=true;$('btnPrimary').disabled=true;waiting=0;render();tick();
- setTimeout(()=>{if(seq!==id)return;loading=false;completed=true;showResult()},500)
-}
-function previewDelay(){setStage('pre');waiting=Date.now()+5000;tick()}
-function tick(){
- const n=Math.ceil((waiting-Date.now())/1000);
- $('x').disabled=n>0||loading;
- if(n>0)$('x').textContent=n+'s';else if(!$('x').querySelector('svg'))$('x').innerHTML=xMark;
- const t=Math.max(0,Math.ceil((deadline-Date.now())/1000));
- if(t!==preSec){preSec=t;updateClockDOM()}
-}
-function clean(){$('tools').hidden=!document.body.classList.toggle('clean')}
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!$('backdrop').classList.contains('hidden'))handleCloseClick();
- if(e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)clean()
-});
-setInterval(tick,250);render();tick();
+
+// Pre-expiry ticks DOWN; Post-expiry ticks UP (live overdue counter!)
+setInterval(() => {
+  preSec = Math.max(0, preSec - 1);
+  postSec += 1;
+  updateClockDOM();
+}, 1000);
+
+render();
 </script>
 </body>
 </html>
