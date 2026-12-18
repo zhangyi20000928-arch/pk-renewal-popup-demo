@@ -500,7 +500,7 @@
   <div class="dev-controls">
     <select class="dev-reset" aria-label="主副标题" id="variant" onchange="render()"><option value="0">A · 经营金额</option><option value="1">B · 买家商机</option><option value="2">C · 经营连续性</option></select>
     <div class="dev-grp"><button class="dev-btn active" id="lEn" onclick="setLang('en')">English</button><button class="dev-btn" id="lZh" onclick="setLang('zh')">简体中文</button></div>
-    <div class="dev-grp"><button class="dev-btn active" id="phase0" onclick="setStage(0)">T1 · 5 秒</button><button class="dev-btn" id="phase1" onclick="setStage(1)">T2</button><button class="dev-btn" id="phase2" onclick="setStage(2)">T3</button><button class="dev-btn" id="phase3" onclick="setStage(3)">断约当月</button><button class="dev-btn" id="phase4" onclick="setStage(4)">断约跨月</button></div>
+    <div class="dev-grp"><button class="dev-btn active" id="phase0" onclick="setStage(0)">T1 · 5 秒</button><button class="dev-btn" id="phase1" onclick="setStage(1)">T2</button><button class="dev-btn" id="phase2" onclick="setStage(2)">T3</button><button class="dev-btn" id="phase3" onclick="setStage(3)">断约后 1 个月内</button></div>
     <button class="dev-reset" onclick="reopenModal()">重新打开弹窗</button>
   </div>
 </div>
@@ -862,7 +862,7 @@ const samples = [
   {days:1,wait:5,stamp:['Jan 6, 2027','2027-01-06']},
   {days:10,wait:0,stamp:['Dec 28, 2026','2026-12-28']},
   {days:28,wait:0,stamp:['Dec 10, 2026','2026-12-10']},
-  {days:5,wait:0},{days:26,wait:0,cross:true}
+  {days:5,wait:0}
 ];
 let phase=0, unlockAt=0;
 function updateClose(){
@@ -887,6 +887,10 @@ let stage = 'pre';
 let preSec = samples[phase].days * 86400 + 14 * 3600 + 30 * 60 + 58;
 let postSec = 5 * 86400 + 8 * 3600 + 14 * 60 + 22;
 
+const postLimit = 30 * 86400;
+// Use the prototype's contract date as the origin of the simulated clock.
+const expiryDate = new Date(I18N.zh.tpDate + 'T00:00:00Z');
+const monthBoundary = (Date.UTC(expiryDate.getUTCFullYear(), expiryDate.getUTCMonth()+1, 1) - expiryDate.getTime()) / 1000;
 function updateClockDOM() {
   const s = stage === 'pre' ? preSec : postSec;
   if(lang==='en'){
@@ -922,7 +926,7 @@ function render() {
     document.getElementById('cb' + i).textContent = isOpen ? t.badgeOpen : c.badge;
     document.getElementById('n' + i).textContent = c.val;
 
-    if(i===4 && samples[phase].cross){
+    if(i===4 && !isPre && postSec >= monthBoundary){
       byId('t4').textContent=lang==='zh'?'星等级需重新评定':'Your store rating needs reassessment';
       byId('ct4').textContent=lang==='zh'?'断约满一年，在站年限才会清零。':'Seniority resets only after a lapse of a year or more.';
     }
@@ -973,6 +977,7 @@ function actuallyClose() {
 }
 
 function reopenModal(manual=false) {
+  if(stage==='post' && postSec>=postLimit) return;
   unlockAt=performance.now()+(manual?0:samples[phase].wait*1000);
   document.querySelector('.m-body').scrollTop=0;
   const bd = document.getElementById('backdrop');
@@ -988,7 +993,12 @@ setInterval(() => {
   if(stage==='pre'){
     preSec=Math.max(0,preSec-1);
     if(!preSec){setStage(3);postSec=0;}
-  } else postSec++;
+  } else {
+    if(postSec>=postLimit) return;
+    postSec++;
+    if(postSec>=postLimit){actuallyClose();return;}
+    if(postSec===monthBoundary) render();
+  }
   updateClockDOM();
 }, 1000);
 setInterval(updateClose,100);
