@@ -693,7 +693,7 @@
 <script>
 const I18N = {
   en: {
-    postUnits: ["products before expiry","estimated monthly inquiries before expiry","orders in the 30 days before expiry","stars before expiry · 7-year store"],
+    postUnits: ["products before expiry","inquiries in the 30 days before expiry","orders in the 30 days before expiry","stars before expiry · 7-year store"],
     postTriggers: ["Search ranking boosts have stopped. Buyers can no longer open listings they viewed or saved.","Keyword quality scores and audience data are dormant. Ad targeting will need to rebuild.","Repeat buyers are locked out of their usual Trade Assurance checkout.","From February, your rating must be reassessed. Seniority resets after a lapse of a year or more."],
     footPost: "* Store data as of Jan 6, 2027. Benefits and seniority are subject to Alibaba.com policies and your service agreement.",
     tpLabelPre: "MEMBERSHIP EXPIRES IN",
@@ -720,12 +720,12 @@ const I18N = {
       },
       {
         title: "Buyer Inquiries & Ads",
-        titlePre: "Immediate Loss of High-Value Business",
+        titlePre: "High-value business is at risk",
         titlePost: "Incoming leads have stopped",
         val: "86", from: 86, fmt: v => String(v),
-        unit: "estimated monthly inquiries",
+        unit: "inquiries in the last 30 days",
         trigger: "Business opportunities are cut off",
-        triggerCompact: "Once your contract expires, all incoming leads stop, and past marketing equity is lost.",
+        triggerCompact: "Incoming leads will stop. Keyword quality scores and audience data will go dormant.",
         badge: "Details",
         items: [
           ["L2 repeat buyers", "18"],
@@ -773,7 +773,7 @@ const I18N = {
     dockCta: "Renew current membership plan."
   },
   zh: {
-    postUnits: ["个在售商品（到期前）","条商机（到期前每月预估）","笔信保订单（到期前 30 天）","星店铺 · 到期前已在站 7 年"],
+    postUnits: ["个在售商品（到期前）","条询盘（到期前 30 天）","笔信保订单（到期前 30 天）","星店铺 · 到期前已在站 7 年"],
     postTriggers: ["搜索加权已停止，曾浏览或收藏商品的买家已无法访问商品页。","广告关键词质量分与人群模型已休眠，重启时需重新积累。","复购买家无法再通过原有信保通道结账。","从 2 月起，星等级需重新评定。在站年限在断约满一年后清零。"],
     footPost: "* 数据截至 2027-01-06，仅供参考。具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
     tpLabelPre: "距离合同到期仅剩",
@@ -803,7 +803,7 @@ const I18N = {
         titlePre: "到期后，高价值买家商机将流失",
         titlePost: "买家新询盘已中断",
         val: "86", from: 86, fmt: v => String(v),
-        unit: "条商机（每月预估）",
+        unit: "条询盘（近 30 天）",
         trigger: "商机承接中断，广告积累模型休眠",
         triggerCompact: "新询盘将中断，广告关键词质量分与人群模型将休眠，重启时需重新积累。",
         badge: "展开明细",
