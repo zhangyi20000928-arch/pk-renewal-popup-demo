@@ -501,6 +501,7 @@
 .dock:has(+ .backdrop:not(.hidden)), body:has(.backdrop:not(.hidden)) .dock { visibility:hidden; }
   .foot-actions { margin-left:auto; }
   .cm-icon { display:none; }
+  .grid.expired .cb-list b { color: #858c98; text-decoration: line-through; text-decoration-thickness: 1.5px; opacity: 1; }
 </style>
 </head>
 <body>
@@ -638,7 +639,7 @@
           <div class="card-main">
             <div class="cm-left">
               <div class="cm-kpi">
-                <span class="cm-unit" id="prefix2" hidden></span><span class="cm-num" id="n2">86</span>
+                <span class="cm-num" id="n2">86</span>
                 <span class="cm-copy"><span class="cm-unit" id="u2"></span><span class="cm-title" id="t2"></span></span>
                 <span class="lock-pill" id="lp2"></span>
               </div>
@@ -663,7 +664,7 @@
           <div class="card-main">
             <div class="cm-left">
               <div class="cm-kpi">
-                <span class="cm-unit" id="prefix3" hidden></span><span class="cm-num" id="n3">24</span>
+                <span class="cm-num" id="n3">24</span>
                 <span class="cm-copy"><span class="cm-unit" id="u3"></span><span class="cm-title" id="t3"></span></span>
                 <span class="lock-pill" id="lp3"></span>
               </div>
@@ -802,6 +803,7 @@ const I18N = {
         ]
       }
     ],
+    btnRecover: "Renew now to limit losses",
     btnRenew: "Renew current membership plan.",
     footnote: "* Based on your store's 30-day historical performance as of Dec 10, 2026 for reference only. Actual status changes, benefit periods, and seniority rules are governed by Alibaba.com's official policies and service agreement.",
     dockTitle: "Your membership expires in 28d 14hrs.",
@@ -814,7 +816,7 @@ const I18N = {
     subPre: "到期前续签，保持商品在线，继续承接买家询盘和订单。",
     titlePost: "到期前 30 天，您的信保订单金额达 18,600 美元",
     subPost: "续签后可重新上架商品，部分搜索流量需要重新积累。",
-    postUnits: ["个到期前在售商品","条商机","笔信保订单","星店铺 · 到期前已在站 7 年"],
+    postUnits: ["个在售商品（到期前）","条商机（到期前月均）","笔信保订单（到期前 30 天）","星店铺 · 到期前已在站 7 年"],
     postTriggers: ["搜索加权停止，曾浏览或收藏的买家将无法继续访问。","买家新询盘全部中断，广告关键词质量分与人群模型休眠，重启时需重新冷启动。","无法起草新信保订单，复购老客被锁定拦截，失去原有信保结账续单通道。","1 月 31 日前（含当日）续签可保留星等级，断约满一年将清零在站年限。"],
     footPost: "* 数据截至 2027-01-06，仅供参考。具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
     tpLabelPre: "距离合同到期仅剩",
@@ -844,7 +846,7 @@ const I18N = {
         titlePre: "到期后，高价值买家商机将立即流失",
         titlePost: "高价值买家商机已流失",
         val: "86", from: 86, fmt: v => String(v),
-        unit: "条商机",
+        unit: "条商机（月均）",
         trigger: "商机承接中断，广告积累模型休眠",
         triggerCompact: "买家新询盘全部中断，广告关键词质量分与人群模型休眠，重启时需重新冷启动。",
         badge: "展开明细", lockTag: "商机中断",
@@ -860,7 +862,7 @@ const I18N = {
         titlePre: "到期后，信保交易将中断，续单通道受阻",
         titlePost: "信保交易已中断，续单通道受阻",
         val: "24", from: 24, fmt: v => String(v),
-        unit: "笔信保订单",
+        unit: "笔信保订单（近 30 天）",
         trigger: "交易与信保履约通道受阻",
         triggerCompact: "无法起草新信保订单，复购老客被锁定拦截，失去原有信保结账续单通道。",
         badge: "展开明细", lockTag: "新单锁定",
@@ -887,6 +889,7 @@ const I18N = {
         ]
       }
     ],
+    btnRecover: "立即续签，减少损失",
     btnRenew: "按当前方案续签",
     footnote: "* 以上数据基于贵店截至 2026-12-10 的近 30 天经营表现统计，仅供参考；具体状态变更、权益保留及年限规则以阿里巴巴国际站最新官方公告与服务协议为准。",
     dockTitle: "您的会员将在 28 天 14 小时后到期。",
@@ -923,11 +926,7 @@ function render() {
 
   t.cards.forEach((c, idx) => {
     const i = idx + 1;
-    if (i === 2 || i === 3) {
-      const prefix = document.getElementById('prefix' + i);
-      prefix.hidden = lang !== 'zh';
-      prefix.textContent = lang === 'zh' ? (i === 2 ? (isPre ? '月均' : '到期前月均') : (isPre ? '近 30 天' : '到期前 30 天')) : '';
-    }
+
     const isOpen = document.getElementById('card' + i).classList.contains('open');
     document.getElementById('t' + i).textContent = isPre ? c.titlePre : c.titlePost;
     document.getElementById('u' + i).textContent = isPre ? c.unit : t.postUnits[idx];
@@ -939,7 +938,8 @@ function render() {
     document.getElementById('body' + i).innerHTML = `<ul class="cb-list">${listHtml}</ul>`;
   });
 
-  document.getElementById('btnPrimary').textContent = t.btnRenew;
+  document.getElementById('btnPrimary').textContent = isPre ? t.btnRenew : t.btnRecover;
+  document.querySelector('.grid').classList.toggle('expired', !isPre);
   document.getElementById('footnoteText').textContent = isPre ? t.footnote : t.footPost;
 
   document.getElementById('dockTitle').textContent = t.dockTitle;
