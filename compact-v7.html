@@ -727,7 +727,7 @@
 const I18N = {
   en: {
     postUnits: ["products before expiry","monthly inquiries before expiry","orders in the 30 days before expiry","stars before expiry · 7-year store"],
-    postTriggers: ["Search ranking boosts have stopped. Buyers can no longer open listings they viewed or saved.","Keyword quality scores and audience data are dormant. Ad targeting will need to rebuild.","You can’t draft new orders. Repeat buyers are locked out of their usual checkout option.","From February, your rating must be reassessed. Seniority resets after a lapse of a year or more."],
+    postTriggers: ["Search ranking boosts have stopped. Buyers can no longer open listings they viewed or saved.","Keyword quality scores and audience data are dormant. Ad targeting will need to rebuild.","Repeat buyers are locked out of their usual Trade Assurance checkout.","From February, your rating must be reassessed. Seniority resets after a lapse of a year or more."],
     footPost: "* Store data as of Jan 6, 2027. Benefits and seniority are subject to Alibaba.com policies and your service agreement.",
     tpLabelPre: "MEMBERSHIP EXPIRES IN",
     tpLabelPost: "TIME SINCE EXPIRY",
@@ -769,12 +769,12 @@ const I18N = {
       },
       {
         title: "Trade Assurance Orders",
-        titlePre: "New Trade Assurance orders will be cut off",
-        titlePost: "New Trade Assurance orders are blocked",
+        titlePre: "You won’t be able to draft new Trade Assurance orders",
+        titlePost: "You can no longer draft new Trade Assurance orders",
         val: "24", from: 24, fmt: v => String(v),
         unit: "orders in 30 days",
         trigger: "Trade Assurance order flow change",
-        triggerCompact: "You won’t be able to draft new orders. Repeat buyers will lose their usual checkout option.",
+        triggerCompact: "Repeat buyers will be locked out of their usual Trade Assurance checkout.",
         badge: "Details",
         items: [
           ["Last 30d orders / order value", "24 / USD 18,600"],
@@ -850,12 +850,12 @@ const I18N = {
       },
       {
         title: "信保线上交易",
-        titlePre: "到期后，信保新单和续单将受阻",
+        titlePre: "到期后，您将无法起草新信保订单",
         titlePost: "已无法起草新信保订单",
         val: "24", from: 24, fmt: v => String(v),
         unit: "笔信保订单（近 30 天）",
         trigger: "交易与信保履约通道受阻",
-        triggerCompact: "您将无法起草新信保订单，复购买家也无法再通过原有信保通道结账。",
+        triggerCompact: "复购买家将无法再通过原有信保通道结账。",
         badge: "展开明细",
         items: [
           ["近 30 天订单 / 订单金额", "24 单 / USD 18,600"],
@@ -922,6 +922,10 @@ let postSec = 5 * 86400 + 8 * 3600 + 14 * 60 + 22;
 
 function updateClockDOM() {
   const s = stage === 'pre' ? preSec : postSec;
+  if(lang==='en'){
+    byId('lblD').textContent=Math.floor(s/86400)===1?'DAY':'DAYS';
+    byId('lblH').textContent=Math.floor(s%86400/3600)===1?'HR':'HRS';
+  }
   document.getElementById('cdD').textContent = String(Math.floor(s / 86400)).padStart(2, '0');
   document.getElementById('cdH').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
   document.getElementById('cdM').textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
@@ -953,7 +957,7 @@ function render() {
 
     if(i===4 && samples[phase].cross){
       byId('t4').textContent=lang==='zh'?'星等级需重新评定':'Your store rating needs reassessment';
-      byId('ct4').textContent=lang==='zh'?'续签后需重新积累星等级。断约满一年，在站年限才会清零。':'Renew to rebuild your rating. Seniority resets only after a lapse of a year or more.';
+      byId('ct4').textContent=lang==='zh'?'断约满一年，在站年限才会清零。':'Seniority resets only after a lapse of a year or more.';
     }
     const listHtml = c.items.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
     document.getElementById('body' + i).innerHTML = `<ul class="cb-list">${listHtml}</ul>`;
